@@ -323,4 +323,15 @@ class TimbanganModel extends Model
             ->get()
             ->getResultArray();
     }
+
+    // di TimbanganModel.php
+    public function getByIdWithRelations($id)
+    {
+        return $this->select('timbangans.*, tps.nama_tps, tps.kode, trucks.nomor_polisi, sopirs.nama_sopir')
+            ->join('tps', 'tps.id = timbangans.id_tps', 'left')
+            ->join('trucks', 'trucks.id = timbangans.id_truck', 'left')
+            ->join('sopirs', 'sopirs.id = timbangans.id_sopir', 'left')
+            ->where('timbangans.id', $id)
+            ->first();
+    }
 }

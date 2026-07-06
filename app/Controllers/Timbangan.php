@@ -25,12 +25,16 @@ class Timbangan extends BaseController
         
         $allData = $model->getAllWithRelations();
         $total = count($allData);
-        $data = array_slice($allData, $offset, $perPage);
-        
-        $data['timbangan'] = $data;
-        $data['total'] = $total;
-        $data['perPage'] = $perPage;
-        $data['page'] = $page;
+        $timbangan = array_slice($allData, $offset, $perPage);
+
+        $data = [
+            'timbangan' => $timbangan,
+            'total'     => $total,
+            'perPage'   => $perPage,
+            'page'      => $page,
+            'active'    => 'timbangan',
+            'title'     => 'Data Timbangan - SIMTIS',
+        ];
 
         return view('timbangan/index', $data);
     }
@@ -40,6 +44,8 @@ class Timbangan extends BaseController
         $tpsModel = new TpsModel();
         
         $data['tps'] = $tpsModel->getAllWithSopir();
+        $data['active'] = 'timbangan'; // Untuk menu active
+        $data['title'] = 'Tambah Timbangan - SIMTIS';
         
         return view('timbangan/tambah', $data);
     }
@@ -49,13 +55,15 @@ class Timbangan extends BaseController
         $model = new TimbanganModel();
         $tpsModel = new TpsModel();
         
-        $data['row'] = $model->find($id);
+        $data['row'] = $model->getByIdWithRelations($id);       
         
         if (!$data['row']) {
             return redirect()->to('/timbangan')->with('error', 'Data tidak ditemukan!');
         }
         
         $data['tps'] = $tpsModel->getAllWithSopir();
+        $data['active'] = 'timbangan'; // Untuk menu active
+        $data['title'] = 'Edit Timbangan - SIMTIS';
         
         return view('timbangan/edit', $data);
     }

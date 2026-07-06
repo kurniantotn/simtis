@@ -7,66 +7,88 @@ use App\Models\TpsModel;
 
 class Laporan extends BaseController
 {
-    public function __construct()
+    public function index()
     {
         if (!session()->get('logged_in')) {
             return redirect()->to('/login');
         }
         
-        $this->model = new TimbanganModel();
-        $this->tpsModel = new TpsModel();
-    }
-
-    public function index()
-    {
-        // Summary untuk cards di index
-        $data['jumlah_hari_ini'] = $this->model->getJumlahTransaksiByDate(date('Y-m-d'));
-        $data['netto_bulan_ini'] = $this->model->getBeratNettoByMonth(date('m'), date('Y'));
-        $data['total_tahun_ini'] = $this->model->getTotalByYear(date('Y'));
+        $model = new TimbanganModel();
+        
+        $data['jumlah_hari_ini'] = $model->getJumlahTransaksiByDate(date('Y-m-d'));
+        $data['netto_bulan_ini'] = $model->getBeratNettoByMonth(date('m'), date('Y'));
+        $data['total_tahun_ini'] = $model->getTotalByYear(date('Y'));
+        $data['active'] = 'laporan';
+        $data['title'] = 'Laporan - SIMTIS';
         
         return view('laporan/index', $data);
     }
 
     public function harian()
     {
+        if (!session()->get('logged_in')) {
+            return redirect()->to('/login');
+        }
+        
+        $model = new TimbanganModel();
+        
         $tanggal = $this->request->getVar('tanggal') ?? date('Y-m-d');
         
-        $data['detail'] = $this->model->getByDate($tanggal);
-        $data['total'] = $this->model->getTotalByDate($tanggal);
-        $data['netto'] = $this->model->getBeratNettoByDate($tanggal);
-        $data['jumlah'] = $this->model->getJumlahTransaksiByDate($tanggal);
+        $data['detail'] = $model->getByDate($tanggal);
+        $data['total'] = $model->getTotalByDate($tanggal);
+        $data['netto'] = $model->getBeratNettoByDate($tanggal);
+        $data['jumlah'] = $model->getJumlahTransaksiByDate($tanggal);
         $data['tanggal'] = $tanggal;
+        $data['active'] = 'laporan';
+        $data['title'] = 'Laporan Harian - SIMTIS';
         
         return view('laporan/harian', $data);
     }
 
     public function bulanan()
     {
+        if (!session()->get('logged_in')) {
+            return redirect()->to('/login');
+        }
+        
+        $model = new TimbanganModel();
+        
         $bulan = $this->request->getVar('bulan') ?? date('m');
         $tahun = $this->request->getVar('tahun') ?? date('Y');
+        $tglAkhir = date('t', mktime(0, 0, 0, $bulan, 1, $tahun));
         
-        $data['detail'] = $this->model->getByDateRange(
+        $data['detail'] = $model->getByDateRange(
             $tahun . '-' . $bulan . '-01',
-            $tahun . '-' . $bulan . '-' . date('t', mktime(0, 0, 0, $bulan, 1, $tahun))
+            $tahun . '-' . $bulan . '-' . $tglAkhir
         );
-        $data['total'] = $this->model->getTotalByMonth($bulan, $tahun);
-        $data['netto'] = $this->model->getBeratNettoByMonth($bulan, $tahun);
-        $data['jumlah'] = $this->model->getJumlahTransaksiByMonth($bulan, $tahun);
+        $data['total'] = $model->getTotalByMonth($bulan, $tahun);
+        $data['netto'] = $model->getBeratNettoByMonth($bulan, $tahun);
+        $data['jumlah'] = $model->getJumlahTransaksiByMonth($bulan, $tahun);
         $data['bulan'] = $bulan;
         $data['tahun'] = $tahun;
+        $data['active'] = 'laporan';
+        $data['title'] = 'Laporan Bulanan - SIMTIS';
         
         return view('laporan/bulanan', $data);
     }
 
     public function tahunan()
     {
+        if (!session()->get('logged_in')) {
+            return redirect()->to('/login');
+        }
+        
+        $model = new TimbanganModel();
+        
         $tahun = $this->request->getVar('tahun') ?? date('Y');
         
-        $data['detail'] = $this->model->getAllByYear($tahun);
-        $data['total'] = $this->model->getTotalByYear($tahun);
-        $data['netto'] = $this->model->getBeratNettoByYear($tahun);
-        $data['jumlah'] = $this->model->getJumlahTransaksiByYear($tahun);
+        $data['detail'] = $model->getAllByYear($tahun);
+        $data['total'] = $model->getTotalByYear($tahun);
+        $data['netto'] = $model->getBeratNettoByYear($tahun);
+        $data['jumlah'] = $model->getJumlahTransaksiByYear($tahun);
         $data['tahun'] = $tahun;
+        $data['active'] = 'laporan';
+        $data['title'] = 'Laporan Tahunan - SIMTIS';
         
         return view('laporan/tahunan', $data);
     }
@@ -74,8 +96,9 @@ class Laporan extends BaseController
     // ========== EXPORT CSV ==========
     public function csvHarian()
     {
+        $model = new TimbanganModel();
         $tanggal = $this->request->getVar('tanggal') ?? date('Y-m-d');
-        $detail = $this->model->getByDate($tanggal);
+        $detail = $model->getByDate($tanggal);
         
         $filename = 'laporan_harian_' . $tanggal . '.csv';
         
@@ -84,7 +107,7 @@ class Laporan extends BaseController
         
         $output = fopen('php://output', 'w');
         
-        fputcsv($output, ['No', 'Ticket', 'TPS', 'Sopir', 'Truck', 'Tgl/Jam', 'Berat 1', 'Berat 2', 'Netto', 'Harga', 'Total']);
+        fputcsv($output, ['No', 'Ticket', 'TPS', 'Sopir', 'Truck', 'Tgl/Jam', 'Berat 1', 'Berat 2', 'Netto', 'Total']);
         
         $no = 1;
         foreach ($detail as $d) {
@@ -98,7 +121,6 @@ class Laporan extends BaseController
                 $d['berat1'],
                 $d['berat2'] ?? '-',
                 $d['berat_netto'],
-                $d['harga'],
                 $d['total']
             ]);
         }
@@ -108,18 +130,19 @@ class Laporan extends BaseController
 
     public function csvBulanan()
     {
+        $model = new TimbanganModel();
+        
         $bulan = $this->request->getVar('bulan') ?? date('m');
         $tahun = $this->request->getVar('tahun') ?? date('Y');
+        $tglAkhir = date('t', mktime(0, 0, 0, $bulan, 1, $tahun));
         
-        $detail = $this->model->getByDateRange(
+        $detail = $model->getByDateRange(
             $tahun . '-' . $bulan . '-01',
-            $tahun . '-' . $bulan . '-' . date('t', mktime(0, 0, 0, $bulan, 1, $tahun))
+            $tahun . '-' . $bulan . '-' . $tglAkhir
         );
         
-        $filename = 'laporan_bulanan_' . $bulan . '_' . $tahun . '.csv';
-        
         header('Content-Type: text/csv');
-        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Content-Disposition: attachment; filename="laporan_bulanan_' . $bulan . '_' . $tahun . '.csv"');
         
         $output = fopen('php://output', 'w');
         
@@ -142,13 +165,13 @@ class Laporan extends BaseController
 
     public function csvTahunan()
     {
-        $tahun = $this->request->getVar('tahun') ?? date('Y');
-        $detail = $this->model->getAllByYear($tahun);
+        $model = new TimbanganModel();
         
-        $filename = 'laporan_tahunan_' . $tahun . '.csv';
+        $tahun = $this->request->getVar('tahun') ?? date('Y');
+        $detail = $model->getAllByYear($tahun);
         
         header('Content-Type: text/csv');
-        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Content-Disposition: attachment; filename="laporan_tahunan_' . $tahun . '.csv"');
         
         $output = fopen('php://output', 'w');
         
@@ -169,11 +192,13 @@ class Laporan extends BaseController
         fclose($output);
     }
 
-    // ========== EXPORT PDF (Langsung di Controller) ==========
+    // ========== EXPORT PDF ==========
     public function pdfHarian()
     {
+        $model = new TimbanganModel();
+        
         $tanggal = $this->request->getVar('tanggal') ?? date('Y-m-d');
-        $detail = $this->model->getByDate($tanggal);
+        $detail = $model->getByDate($tanggal);
         
         $html = '<!DOCTYPE html>
 <html><head><title>Laporan Harian</title>
@@ -181,7 +206,7 @@ class Laporan extends BaseController
 body { font-family: Arial, sans-serif; font-size: 11px; }
 h2 { margin-bottom: 5px; }
 table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-th, td { border: 1px solid #000; padding: 6px; font-size: 10px; text-align: left; }
+th, td { border: 1px solid #000; padding: 6px; font-size: 10px; }
 th { background: #eee; }
 .text-right { text-align: right; }
 </style>
@@ -189,7 +214,7 @@ th { background: #eee; }
 <h2>LAPORAN HARIAN</h2>
 <p><strong>Tanggal:</strong> ' . $tanggal . '</p>
 <table>
-<tr><th>No</th><th>Ticket</th><th>TPS</th><th>Sopir</th><th>Berat 1</th><th>Berat 2</th><th>Netto</th><th>Total</th></tr>';
+<tr><th>No</th><th>Ticket</th><th>TPS</th><th>Netto</th><th>Total</th></tr>';
         
         $no = 1;
         $totalNetto = 0;
@@ -198,16 +223,13 @@ th { background: #eee; }
             $html .= '<tr><td>' . $no++ . '</td>';
             $html .= '<td>' . $d['ticket'] . '</td>';
             $html .= '<td>' . $d['nama_tps'] . '</td>';
-            $html .= '<td>' . ($d['nama_sopir'] ?? '-') . '</td>';
-            $html .= '<td class="text-right">' . number_format($d['berat1']) . '</td>';
-            $html .= '<td class="text-right">' . number_format($d['berat2'] ?? 0) . '</td>';
-            $html .= '<td class="text-right"><strong>' . number_format($d['berat_netto']) . '</strong></td>';
-            $html .= '<td class="text-right"><strong>Rp ' . number_format($d['total']) . '</strong></td></tr>';
+            $html .= '<td class="text-right">' . number_format($d['berat_netto']) . '</td>';
+            $html .= '<td class="text-right">Rp ' . number_format($d['total']) . '</td></tr>';
             $totalNetto += $d['berat_netto'];
             $totalRupiah += $d['total'];
         }
         
-        $html .= '<tr><td colspan="6"><strong>Total</strong></td>';
+        $html .= '<tr><td colspan="3"><strong>Total</strong></td>';
         $html .= '<td class="text-right"><strong>' . number_format($totalNetto) . '</strong></td>';
         $html .= '<td class="text-right"><strong>Rp ' . number_format($totalRupiah) . '</strong></td></tr>';
         $html .= '</table></body></html>';
@@ -217,12 +239,15 @@ th { background: #eee; }
 
     public function pdfBulanan()
     {
+        $model = new TimbanganModel();
+        
         $bulan = $this->request->getVar('bulan') ?? date('m');
         $tahun = $this->request->getVar('tahun') ?? date('Y');
+        $tglAkhir = date('t', mktime(0, 0, 0, $bulan, 1, $tahun));
         
-        $detail = $this->model->getByDateRange(
+        $detail = $model->getByDateRange(
             $tahun . '-' . $bulan . '-01',
-            $tahun . '-' . $bulan . '-' . date('t', mktime(0, 0, 0, $bulan, 1, $tahun))
+            $tahun . '-' . $bulan . '-' . $tglAkhir
         );
         
         $html = '<!DOCTYPE html>
@@ -237,7 +262,7 @@ th { background: #eee; }
 </style>
 </head><body>
 <h2>LAPORAN BULANAN</h2>
-<p><strong>Bulan:</strong> ' . bulanindo($bulan) . ' ' . $tahun . '</p>
+<p><strong>Bulan:</strong> ' . bulan_indo($bulan) . ' ' . $tahun . '</p>
 <table>
 <tr><th>No</th><th>Ticket</th><th>TPS</th><th>Tanggal</th><th>Netto</th><th>Total</th></tr>';
         
@@ -249,8 +274,8 @@ th { background: #eee; }
             $html .= '<td>' . $d['ticket'] . '</td>';
             $html .= '<td>' . $d['nama_tps'] . '</td>';
             $html .= '<td>' . $d['tanggal_timbang1'] . '</td>';
-            $html .= '<td class="text-right"><strong>' . number_format($d['berat_netto']) . '</strong></td>';
-            $html .= '<td class="text-right"><strong>Rp ' . number_format($d['total']) . '</strong></td></tr>';
+            $html .= '<td class="text-right">' . number_format($d['berat_netto']) . '</td>';
+            $html .= '<td class="text-right">Rp ' . number_format($d['total']) . '</td></tr>';
             $totalNetto += $d['berat_netto'];
             $totalRupiah += $d['total'];
         }
@@ -265,8 +290,10 @@ th { background: #eee; }
 
     public function pdfTahunan()
     {
+        $model = new TimbanganModel();
+        
         $tahun = $this->request->getVar('tahun') ?? date('Y');
-        $detail = $this->model->getAllByYear($tahun);
+        $detail = $model->getAllByYear($tahun);
         
         $html = '<!DOCTYPE html>
 <html><head><title>Laporan Tahunan</title>
@@ -292,8 +319,8 @@ th { background: #eee; }
             $html .= '<td>' . $d['ticket'] . '</td>';
             $html .= '<td>' . $d['nama_tps'] . '</td>';
             $html .= '<td>' . $d['tanggal_timbang1'] . '</td>';
-            $html .= '<td class="text-right"><strong>' . number_format($d['berat_netto']) . '</strong></td>';
-            $html .= '<td class="text-right"><strong>Rp ' . number_format($d['total']) . '</strong></td></tr>';
+            $html .= '<td class="text-right">' . number_format($d['berat_netto']) . '</td>';
+            $html .= '<td class="text-right">Rp ' . number_format($d['total']) . '</td></tr>';
             $totalNetto += $d['berat_netto'];
             $totalRupiah += $d['total'];
         }
@@ -306,12 +333,10 @@ th { background: #eee; }
         $this->downloadPdf($html, 'laporan_tahunan_' . $tahun . '.pdf');
     }
 
-    // Helper PDF Download
+    // Helper PDF
     private function downloadPdf($html, $filename)
     {
-        // Cek apakah dompdf tersedia
         if (!class_exists('Dompdf\Dompdf')) {
-            // Jika tidak ada, tampilkan HTML saja
             echo $html;
             return;
         }
@@ -328,8 +353,8 @@ th { background: #eee; }
     }
 }
 
-// Helper fungsi bulan indo
-function bulanindo($bulan) {
+// Helper bulan indo
+function bulan_indo($bulan) {
     $nama = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
     return $nama[(int)$bulan];
 }

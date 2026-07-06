@@ -11,6 +11,19 @@ class SopirModel extends Model
     protected $allowedFields = ['nama_sopir', 'nomor_handphone', 'id_truck', 'created_at', 'updated_at'];
     protected $useTimestamps = true;
 
+    /**
+     * GET SOPIR BY ID WITH TRUCK (UNTUK EDIT)
+     */
+    public function getByIdWithTruck($id)
+    {
+        return $this->db->table('sopirs s')
+            ->select('s.*, t.nomor_polisi, t.jenis, t.kapasitas')
+            ->join('trucks t', 't.id = s.id_truck', 'left')
+            ->where('s.id', $id)
+            ->get()
+            ->getRowArray();
+    }
+
     // ========== GET ALL SOPIR WITH TRUCK ==========
     public function getAllWithTruck()
     {

@@ -20,13 +20,17 @@ class Truk extends BaseController
         
         $data['trucks'] = $truckModel->paginate($perPage);
         $data['pager'] = $truckModel->pager;
+        $data['active'] = 'truck';
+        $data['title'] = 'Data Truck - SIMTIS';
 
         return view('truck/index', $data);
     }
 
     public function tambah()
     {
-        return view('truck/tambah');
+        $data['active'] = 'truck';
+        $data['title'] = 'Tambah Truck - SIMTIS';
+        return view('truck/tambah', $data);
     }
 
     public function proses()
@@ -65,6 +69,8 @@ class Truk extends BaseController
     {
         $truckModel = new TruckModel();
         $data['truck'] = $truckModel->find($id);
+        $data['active'] = 'truck';
+        $data['title'] = 'Edit Truck - SIMTIS';
 
         if (!$data['truck']) {
             return redirect()->to('/truck')->with('error', 'Data truk tidak ditemukan!');

@@ -84,6 +84,7 @@ $routes->post('tps/generate-kode', 'Tps::generateKode');
 // app/Config/Routes.php
 $routes->post('tps/cari-kode', 'Tps::cariKode');
 
+// Laporan
 $routes->get('laporan', 'Laporan::index');
 $routes->get('laporan/harian', 'Laporan::harian');
 $routes->get('laporan/bulanan', 'Laporan::bulanan');

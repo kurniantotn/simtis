@@ -17,13 +17,16 @@ class Role extends BaseController
     {
         $roleModel = new RoleModel();
         $data['roles'] = $roleModel->orderBy('id', 'ASC')->findAll();
-
+        $data['active'] = 'role';
+        $data['title'] = 'Pengaturan Role - SIMTIS';
         return view('role/index', $data);
     }
 
     public function tambah()
     {
-        return view('role/tambah');
+        $data['active'] = 'role';
+        $data['title'] = 'Tambah Role - SIMTIS';
+        return view('role/tambah', $data);
     }
 
     public function proses()
@@ -62,6 +65,8 @@ class Role extends BaseController
     {
         $roleModel = new RoleModel();
         $data['role'] = $roleModel->find($id);
+        $data['active'] = 'role';
+        $data['title'] = 'Edit Role - SIMTIS';
 
         if (!$data['role']) {
             return redirect()->to('/role')->with('error', 'Role tidak ditemukan!');

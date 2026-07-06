@@ -1,0 +1,53 @@
+CRITICAL - 2026-06-13 21:00:01 --> ErrorException: fwrite(): Write of 76 bytes failed with errno=22 Invalid argument
+[Method: CLI, Route: serve]
+in SYSTEMPATH\CLI\InputOutput.php on line 78.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(8, 'fwrite(): Write of 76 bytes failed with errno=22 Invalid argument', 'C:\\xampp\\htdocs\\simtis\\system\\CLI\\InputOutput.php', 78)
+ 2 SYSTEMPATH\CLI\InputOutput.php(78): fwrite(resource (stream), '[0;32mCodeIgniter development server started on http://localhost:8083[0m
+')
+ 3 SYSTEMPATH\CLI\CLI.php(1126): CodeIgniter\CLI\InputOutput->fwrite(resource (stream), '[0;32mCodeIgniter development server started on http://localhost:8083[0m
+')
+ 4 SYSTEMPATH\CLI\CLI.php(465): CodeIgniter\CLI\CLI::fwrite(resource (stream), '[0;32mCodeIgniter development server started on http://localhost:8083[0m
+')
+ 5 SYSTEMPATH\Commands\Server\Serve.php(99): CodeIgniter\CLI\CLI::write('[0;32mCodeIgniter development server started on http://localhost:8083[0m', 'green')
+ 6 SYSTEMPATH\Commands\Server\Serve.php(116): CodeIgniter\Commands\Server\Serve->run([])
+ 7 SYSTEMPATH\Commands\Server\Serve.php(116): CodeIgniter\Commands\Server\Serve->run([])
+ 8 SYSTEMPATH\Commands\Server\Serve.php(116): CodeIgniter\Commands\Server\Serve->run([])
+ 9 SYSTEMPATH\CLI\Commands.php(74): CodeIgniter\Commands\Server\Serve->run([])
+10 SYSTEMPATH\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('serve', [])
+11 SYSTEMPATH\Boot.php(442): CodeIgniter\CLI\Console->run()
+12 SYSTEMPATH\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+13 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+CRITICAL - 2026-06-13 21:00:01 --> ErrorException: Uncaught ErrorException: fwrite(): Write of 34 bytes failed with errno=22 Invalid argument in C:\xampp\htdocs\simtis\system\CLI\InputOutput.php:78
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(8, 'fwrite(): Write...', 'C:\\xampp\\htdocs...', 78)
+#1 C:\xampp\htdocs\simtis\system\CLI\InputOutput.php(78): fwrite(Resource id #2, '\e[0;37m\e[41m[Er...')
+#2 C:\xampp\htdocs\simtis\system\CLI\CLI.php(1126): CodeIgniter\CLI\InputOutput->fwrite(Resource id #2, '\e[0;37m\e[41m[Er...')
+#3 C:\xampp\htdocs\simtis\system\CLI\CLI.php(465): CodeIgniter\CLI\CLI::fwrite(Resource id #2, '\e[0;37m\e[41m[Er...')
+#4 C:\xampp\htdocs\simtis\app\Views\errors\cli\error_exception.php(6): CodeIgniter\CLI\CLI::write('\e[0;37m\e[41m[Er...', 'light_gray', 'red')
+#5 C:\xampp\htdocs\simtis\system\Debug\BaseExceptionHandler.php(270): include('C:\\xampp\\htdocs...')
+#6 C:\xampp\htdocs\simtis\system\Debug\BaseExceptionHandler.php(273): CodeIgniter\Debug\BaseExceptionHandler->CodeIgniter\Debug\{closure}()
+#7 C:\xampp\htdocs\simtis\system\Debug\ExceptionHandler.php(126): CodeIgniter\Debug\BaseExceptionHandler->render(Object(ErrorException), 500, 'C:\\xampp\\htdocs...')
+#8 C:\xampp\htdocs\simtis\system\Debug\Exceptions.php(151): CodeIgniter\Debug\ExceptionHandler->handle(Object(ErrorException), Object(CodeIgniter\HTTP\CLIRequest), Object(CodeIgniter\HTTP\Response), 500, 1)
+#9 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(ErrorException))
+#10 {main}
+  thrown
+【Previous Exception】
+ErrorException
+fwrite(): Write of 76 bytes failed with errno=22 Invalid argument
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(8, 'fwrite(): Write...', 'C:\\xampp\\htdocs...', 78)
+#1 C:\xampp\htdocs\simtis\system\CLI\InputOutput.php(78): fwrite(Resource id #2, '\e[0;32mCodeIgni...')
+#2 C:\xampp\htdocs\simtis\system\CLI\CLI.php(1126): CodeIgniter\CLI\InputOutput->fwrite(Resource id #2, '\e[0;32mCodeIgni...')
+#3 C:\xampp\htdocs\simtis\system\CLI\CLI.php(465): CodeIgniter\CLI\CLI::fwrite(Resource id #2, '\e[0;32mCodeIgni...')
+#4 C:\xampp\htdocs\simtis\system\Commands\Server\Serve.php(99): CodeIgniter\CLI\CLI::write('\e[0;32mCodeIgni...', 'green')
+#5 C:\xampp\htdocs\simtis\system\Commands\Server\Serve.php(116): CodeIgniter\Commands\Server\Serve->run(Array)
+#6 C:\xampp\htdocs\simtis\system\Commands\Server\Serve.php(116): CodeIgniter\Commands\Server\Serve->run(Array)
+#7 C:\xampp\htdocs\simtis\system\Commands\Server\Serve.php(116): CodeIgniter\Commands\Server\Serve->run(Array)
+#8 C:\xampp\htdocs\simtis\system\CLI\Commands.php(74): CodeIgniter\Commands\Server\Serve->run(Array)
+#9 C:\xampp\htdocs\simtis\system\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('serve', Array)
+#10 C:\xampp\htdocs\simtis\system\Boot.php(442): CodeIgniter\CLI\Console->run()
+#11 C:\xampp\htdocs\simtis\system\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#12 C:\xampp\htdocs\simtis\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#13 {main}
+[Method: CLI, Route: serve]
+in SYSTEMPATH\CLI\InputOutput.php on line 78.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()

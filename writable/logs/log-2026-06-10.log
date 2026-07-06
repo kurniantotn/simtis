@@ -1,0 +1,603 @@
+DEBUG - 2026-06-10 01:51:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:51:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:51:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:52:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:53:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 01:53:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 01:53:02 --> DivisionByZeroError: Division by zero
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 101.
+ 1 SYSTEMPATH\View\View.php(240): include()
+ 2 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 3 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 4 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 6 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 7 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+CRITICAL - 2026-06-10 01:53:02 --> [Caused by] ErrorException: Undefined variable $perPage
+in APPPATH\Views\truck\index.php on line 101.
+ 1 APPPATH\Views\truck\index.php(101): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $perPage', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 101)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 01:57:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 01:57:17 --> ErrorException: Undefined variable $perPage
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 101.
+ 1 APPPATH\Views\truck\index.php(101): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $perPage', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 101)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:02:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:02:21 --> ErrorException: Undefined variable $pager
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 100.
+ 1 APPPATH\Views\truck\index.php(100): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $pager', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 100)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(30): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:03:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:03:14 --> ErrorException: Undefined variable $pager
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 100.
+ 1 APPPATH\Views\truck\index.php(100): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $pager', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 100)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(30): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:03:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:03:16 --> ErrorException: Undefined variable $pager
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 100.
+ 1 APPPATH\Views\truck\index.php(100): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $pager', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 100)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(30): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:03:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:03:17 --> ErrorException: Undefined variable $pager
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 100.
+ 1 APPPATH\Views\truck\index.php(100): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $pager', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 100)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(30): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:03:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:03:19 --> ErrorException: Undefined variable $pager
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 100.
+ 1 APPPATH\Views\truck\index.php(100): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $pager', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 100)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(30): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:03:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:03:20 --> ErrorException: Undefined variable $pager
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 100.
+ 1 APPPATH\Views\truck\index.php(100): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $pager', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 100)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(30): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:03:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:03:21 --> ErrorException: Undefined variable $pager
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 100.
+ 1 APPPATH\Views\truck\index.php(100): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $pager', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 100)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(30): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:03:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:03:23 --> ErrorException: Undefined variable $pager
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 100.
+ 1 APPPATH\Views\truck\index.php(100): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $pager', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 100)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(30): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:03:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:03:24 --> ErrorException: Undefined variable $pager
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 100.
+ 1 APPPATH\Views\truck\index.php(100): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $pager', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 100)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(30): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:03:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:03:26 --> ErrorException: Undefined variable $pager
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 100.
+ 1 APPPATH\Views\truck\index.php(100): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $pager', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 100)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(30): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:03:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:03:27 --> ErrorException: Undefined variable $pager
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 100.
+ 1 APPPATH\Views\truck\index.php(100): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $pager', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 100)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(30): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:03:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:03:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:03:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-10 02:03:40 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Views\dashboard.php on line 53.
+ 1 APPPATH\Views\dashboard.php(53): strtoupper(null)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('/dashboard', [], true)
+ 5 APPPATH\Controllers\Dashboard.php(99): view('/dashboard', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:04:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:04:17 --> DivisionByZeroError: Division by zero
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 101.
+ 1 SYSTEMPATH\View\View.php(240): include()
+ 2 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 3 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 4 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 6 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 7 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+CRITICAL - 2026-06-10 02:04:17 --> [Caused by] ErrorException: Undefined variable $perPage
+in APPPATH\Views\truck\index.php on line 101.
+ 1 APPPATH\Views\truck\index.php(101): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $perPage', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 101)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:06:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:06:18 --> ErrorException: Undefined variable $perPage
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 101.
+ 1 APPPATH\Views\truck\index.php(101): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $perPage', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 101)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:07:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:07:40 --> DivisionByZeroError: Division by zero
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 101.
+ 1 SYSTEMPATH\View\View.php(240): include()
+ 2 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 3 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 4 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 6 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 7 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+CRITICAL - 2026-06-10 02:07:40 --> [Caused by] ErrorException: Undefined variable $perPage
+in APPPATH\Views\truck\index.php on line 101.
+ 1 APPPATH\Views\truck\index.php(101): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $perPage', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 101)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:08:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:08:09 --> DivisionByZeroError: Division by zero
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 101.
+ 1 SYSTEMPATH\View\View.php(240): include()
+ 2 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 3 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 4 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 6 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 7 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+CRITICAL - 2026-06-10 02:08:09 --> [Caused by] ErrorException: Undefined variable $perPage
+in APPPATH\Views\truck\index.php on line 101.
+ 1 APPPATH\Views\truck\index.php(101): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $perPage', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 101)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:12:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-10 02:12:49 --> [DEPRECATED] strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in APPPATH\Views\truck\index.php on line 81.
+ 1 APPPATH\Views\truck\index.php(81): strtotime(null)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:13:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-10 02:13:25 --> [DEPRECATED] strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in APPPATH\Views\truck\index.php on line 81.
+ 1 APPPATH\Views\truck\index.php(81): strtotime(null)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:13:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-10 02:13:42 --> [DEPRECATED] strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in APPPATH\Views\truck\index.php on line 81.
+ 1 APPPATH\Views\truck\index.php(81): strtotime(null)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:15:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-10 02:15:19 --> [DEPRECATED] strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in APPPATH\Views\truck\index.php on line 81.
+ 1 APPPATH\Views\truck\index.php(81): strtotime(null)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:16:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-10 02:16:09 --> [DEPRECATED] strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in APPPATH\Views\truck\index.php on line 81.
+ 1 APPPATH\Views\truck\index.php(81): strtotime(null)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:16:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:16:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:16:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:16:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:16:30 --> ErrorException: Undefined variable $perPage
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 101.
+ 1 APPPATH\Views\truck\index.php(101): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $perPage', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 101)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:16:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:17:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:17:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:17:06 --> ErrorException: Undefined variable $perPage
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 103.
+ 1 APPPATH\Views\truck\index.php(103): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $perPage', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 103)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:17:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:18:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:18:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:18:39 --> ErrorException: Undefined variable $perPage
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 101.
+ 1 APPPATH\Views\truck\index.php(101): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $perPage', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 101)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:19:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:19:10 --> ErrorException: Undefined variable $perPage
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 101.
+ 1 APPPATH\Views\truck\index.php(101): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $perPage', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 101)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:19:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:19:50 --> ErrorException: Undefined variable $perPage
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 102.
+ 1 APPPATH\Views\truck\index.php(102): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $perPage', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 102)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:19:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:19:51 --> ErrorException: Undefined variable $perPage
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 102.
+ 1 APPPATH\Views\truck\index.php(102): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $perPage', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 102)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:19:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:19:52 --> ErrorException: Undefined variable $perPage
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 102.
+ 1 APPPATH\Views\truck\index.php(102): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $perPage', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 102)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:20:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:20:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-06-10 02:20:23 --> ErrorException: Undefined variable $perPage
+[Method: GET, Route: truck]
+in APPPATH\Views\truck\index.php on line 102.
+ 1 APPPATH\Views\truck\index.php(102): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $perPage', 'C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php', 102)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\simtis\\app\\Views\\truck\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('truck/index', [], true)
+ 5 APPPATH\Controllers\Truk.php(24): view('truck/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Truk->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Truk))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\simtis\\public\\index.php')
+DEBUG - 2026-06-10 02:21:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:21:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:21:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:21:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:22:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:22:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:22:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:23:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:23:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:23:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:23:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:23:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:23:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:23:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:23:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:23:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:23:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:23:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:23:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:24:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:24:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:24:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:24:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:24:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:24:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:24:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:24:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:25:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-10 02:25:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

@@ -1,162 +1,155 @@
-<?php $uri = service('uri'); ?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data TPS</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
-    <style>
-        body { background: #f5f6fa; }
-        .sidebar { min-height: 100vh; background: #2c3e50; color: white; }
-        .sidebar a { color: #bdc3c7; text-decoration: none; padding: 15px 20px; display: block; border-left: 4px solid transparent; transition: all 0.3s; }
-        .sidebar a:hover, .sidebar a.active { background: #34495e; border-left-color: #3498db; color: white; }
-    </style>
-</head>
-<body>
+<?= $this->extend('layout/template') ?>
 
-<div class="container-fluid">
-    <div class="row">
-        <div class="col-md-2 sidebar p-0">
-            <div class="text-center py-4 border-bottom border-secondary">
-                <h5><i class="fas fa-school"></i> SIMTIS</h5>
-            </div>
-            <div class="mt-2">
-                <a href="<?= base_url('dashboard') ?>"><i class="fas fa-home"></i> Dashboard</a>
-                <a href="<?= base_url('user') ?>"><i class="fas fa-users"></i> Data User</a>
-                <a href="<?= base_url('role') ?>"><i class="fas fa-user-tag"></i> Pengaturan Role</a>
-                <a href="<?= base_url('kecamatan') ?>"><i class="fas fa-map-marker-alt"></i> Data Kecamatan</a>
-                <a href="<?= base_url('truck') ?>"><i class="fas fa-truck"></i> Data Truk</a>
-                <a href="<?= base_url('sopir') ?>"><i class="fas fa-id-card"></i> Data Sopir</a>
-                <a href="<?= base_url('tps') ?>" class="<?= $uri->getSegment(1) == 'tps' ? 'active' : '' ?>"><i class="fas fa-trash-alt"></i> Data TPS</a>
-                <a href="<?= base_url('timbangan') ?>"><i class="fas fa-weight-hanging"></i> Timbangan</a> 
-                <a href="<?= base_url('laporan') ?>"><i class="fas fa-file-alt"></i> Laporan</a>
-                <a href="<?= base_url('logout') ?>"><i class="fas fa-sign-out-alt"></i> Logout</a>
-            </div>
-        </div>
-
-        <div class="col-md-10" style="padding: 20px;">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4><i class="fas fa-trash-alt"></i> Data TPS</h4>
-                <div>
-                    <button type="button" class="btn btn-success me-2" onclick="cetakSemua()">
-                        <i class="fas fa-print"></i> Cetak Semua
-                    </button>
-                    <a href="<?= base_url('tps/tambah') ?>" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> Tambah TPS
-                    </a>
-                </div>
-            </div>
-
-            <?php if (session()->getFlashdata('success')): ?>
-                <div class="alert alert-success"><?= session()->getFlashdata('success') ?></div>
-            <?php endif; ?>
-
-            <?php if (session()->getFlashdata('error')): ?>
-                <div class="alert alert-danger"><?= session()->getFlashdata('error') ?></div>
-            <?php endif; ?>
-
-            <div class="card">
-                <div class="card-body">
-                    <table class="table table-bordered table-hover">
-                        <thead class="table-light">
-                            <tr>
-                                <th width="50">No</th>
-                                <th>Kode</th>
-                                <th>Nama TPS</th>
-                                <th>Kecamatan</th>
-                                <th>Sopir</th>
-                                <th>Nomor HP</th>
-                                <th>Truk</th>
-                                <th width="180">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php if (!empty($tps)): ?>
-                                <?php 
-                                $no = ($page - 1) * $perPage + 1;
-                                ?>
-                                <?php foreach ($tps as $data): ?>
-                                <tr>
-                                    <td class="text-center"><?= $no++ ?></td>
-                                    <td>
-                                        <?php if (!empty($data['kode'])): ?>
-                                            <span class="badge bg-primary cursor-pointer" onclick="cetakBarcode('<?= $data['kode'] ?>', '<?= $data['nama_tps'] ?>')" title="Klik untuk cetak barcode">
-                                                <?= $data['kode'] ?>
-                                            </span>
-                                        <?php else: ?>
-                                            <span class="text-muted">-</span>
-                                        <?php endif; ?>
-                                    </td>
-                                    <td><strong><?= $data['nama_tps'] ?></strong></td>
-                                    <td><?= $data['kecamatan'] ?? '-' ?></td>
-                                    <td><?= $data['nama_sopir'] ?? '<span class="text-muted">-</span>' ?></td>
-                                    <td><?= $data['nomor_handphone'] ?? '-' ?></td>
-                                    <td>
-                                        <?php if (!empty($data['nomor_polisi'])): ?>
-                                            <span class="badge bg-dark"><?= $data['nomor_polisi'] ?></span>
-                                        <?php else: ?>
-                                            <span class="text-muted">-</span>
-                                        <?php endif; ?>
-                                    </td>
-                                    <td class="text-center">
-                                        <button type="button" class="btn btn-sm btn-success" onclick="cetakBarcode('<?= $data['kode'] ?? '' ?>', '<?= $data['nama_tps'] ?>')" title="Cetak Barcode">
-                                            <i class="fas fa-barcode"></i>
-                                        </button>
-                                        <a href="<?= base_url('tps/edit/' . $data['id']) ?>" class="btn btn-sm btn-warning" title="Edit">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
-                                        <a href="<?= base_url('tps/hapus/' . $data['id']) ?>" class="btn btn-sm btn-danger" title="Hapus" onclick="return confirm('Yakin hapus <?= $data['nama_tps'] ?>?')">
-                                            <i class="fas fa-trash"></i>
-                                        </a>
-                                    </td>
-                                </tr>
-                                <?php endforeach; ?>
-                            <?php else: ?>
-                                <tr><td colspan="8" class="text-center">Belum ada data TPS</td></tr>
-                            <?php endif; ?>
-                        </tbody>
-                    </table>
-
-                    <!-- Pagination -->
-                    <?php 
-                    $pageCount = ceil($total / $perPage);
-                    ?>
-                    <?php if ($pageCount > 1): ?>
-                    <div class="d-flex justify-content-between align-items-center mt-3">
-                        <div class="text-muted">Halaman <?= $page ?> dari <?= $pageCount ?></div>
-                        <nav>
-                            <ul class="pagination mb-0">
-                                <?php $prevUri = $page > 1 ? ($page - 1) : null; ?>
-                                <?php if ($prevUri): ?>
-                                <li class="page-item"><a href="<?= base_url('tps?page=' . $prevUri) ?>" class="page-link">« Sebelumnya</a></li>
-                                <?php else: ?>
-                                <li class="page-item disabled"><span class="page-link">« Sebelumnya</span></li>
-                                <?php endif; ?>
-
-                                <?php for ($i = 1; $i <= $pageCount; $i++): ?>
-                                <li class="page-item <?= $i == $page ? 'active' : '' ?>"><a href="<?= base_url('tps?page=' . $i) ?>" class="page-link"><?= $i ?></a></li>
-                                <?php endfor; ?>
-
-                                <?php $nextUri = $page < $pageCount ? ($page + 1) : null; ?>
-                                <?php if ($nextUri): ?>
-                                <li class="page-item"><a href="<?= base_url('tps?page=' . $nextUri) ?>" class="page-link">Berikutnya »</a></li>
-                                <?php else: ?>
-                                <li class="page-item disabled"><span class="page-link">Berikutnya »</span></li>
-                                <?php endif; ?>
-                            </ul>
-                        </nav>
-                    </div>
-                    <?php endif; ?>
-                </div>
-            </div>
-        </div>
+<?= $this->section('content') ?>        
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4><i class="fas fa-trash-alt"></i> Data TPS</h4>
+    <div>
+        <button type="button" class="btn btn-success me-2" onclick="cetakSemua()">
+            <i class="fas fa-print"></i> Cetak Semua
+        </button>
+        <a href="<?= base_url('tps/tambah') ?>" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Tambah TPS
+        </a>
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<?php if (session()->getFlashdata('success')): ?>
+    <div class="alert alert-success"><?= session()->getFlashdata('success') ?></div>
+<?php endif; ?>
+
+<?php if (session()->getFlashdata('error')): ?>
+    <div class="alert alert-danger"><?= session()->getFlashdata('error') ?></div>
+<?php endif; ?>
+
+<!-- Form Pencarian -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form action="<?= base_url('tps') ?>" method="GET" class="row g-3">
+            <div class="col-md-4">
+                <div class="search-box">
+                    <input type="text" name="q" class="form-control" placeholder="Cari nama TPS atau kode..." value="<?= $q ?? '' ?>">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select name="kecamatan" class="form-select">
+                    <option value="">Semua Kecamatan</option>
+                    <?php if (!empty($kecamatan)): ?>
+                        <?php foreach ($kecamatan as $k): ?>
+                        <option value="<?= $k['nama_kecamatan'] ?>" <?= (isset($kecamatan_filter) && $kecamatan_filter == $k['nama_kecamatan']) ? 'selected' : '' ?>><?= $k['nama_kecamatan'] ?></option>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-search"></i> Cari
+                </button>
+            </div>
+            <div class="col-md-2">
+                <a href="<?= base_url('tps') ?>" class="btn btn-secondary w-100">
+                    <i class="fas fa-redo"></i> Reset
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Tabel Data -->
+<div class="card">
+    <div class="card-body">
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th width="50">No</th>
+                    <th>Kode</th>
+                    <th>Nama TPS</th>
+                    <th>Kecamatan</th>
+                    <th>Sopir</th>
+                    <th>Nomor HP</th>
+                    <th>Truk</th>
+                    <th width="180">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if (!empty($tps)): ?>
+                    <?php 
+                    $no = 1;
+                    ?>
+                    <?php foreach ($tps as $data): ?>
+                    <tr>
+                        <td class="text-center"><?= $no++ ?></td>
+                        <td>
+                            <?php if (!empty($data['kode'])): ?>
+                                <span class="badge bg-primary cursor-pointer" onclick="cetakBarcode('<?= $data['kode'] ?>', '<?= $data['nama_tps'] ?>')" title="Klik untuk cetak barcode">
+                                    <?= $data['kode'] ?>
+                                </span>
+                            <?php else: ?>
+                                <span class="text-muted">-</span>
+                            <?php endif; ?>
+                        </td>
+                        <td><strong><?= $data['nama_tps'] ?></strong></td>
+                        <td><?= $data['kecamatan'] ?? '-' ?></td>
+                        <td><?= $data['nama_sopir'] ?? '<span class="text-muted">-</span>' ?></td>
+                        <td><?= $data['nomor_handphone'] ?? '-' ?></td>
+                        <td>
+                            <?php if (!empty($data['nomor_polisi'])): ?>
+                                <span class="badge bg-dark"><?= $data['nomor_polisi'] ?></span>
+                            <?php else: ?>
+                                <span class="text-muted">-</span>
+                            <?php endif; ?>
+                        </td>
+                        <td class="text-center">
+                            <button type="button" class="btn btn-sm btn-success" onclick="cetakBarcode('<?= $data['kode'] ?? '' ?>', '<?= $data['nama_tps'] ?>')" title="Cetak Barcode">
+                                <i class="fas fa-barcode"></i>
+                            </button>
+                            <a href="<?= base_url('tps/edit/' . $data['id']) ?>" class="btn btn-sm btn-warning" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="<?= base_url('tps/hapus/' . $data['id']) ?>" class="btn btn-sm btn-danger" title="Hapus" onclick="return confirm('Yakin hapus <?= $data['nama_tps'] ?>?')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <tr><td colspan="8" class="text-center">Belum ada data TPS</td></tr>
+                <?php endif; ?>
+            </tbody>
+        </table>
+
+        <!-- Pagination -->
+        <?php 
+        $pageCount = ceil($total / $perPage);
+        ?>
+        <?php if ($pageCount > 1): ?>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="text-muted">Halaman <?= $page ?> dari <?= $pageCount ?></div>
+            <nav>
+                <ul class="pagination mb-0">
+                    <?php $prevUri = $page > 1 ? ($page - 1) : null; ?>
+                    <?php if ($prevUri): ?>
+                    <li class="page-item"><a href="<?= base_url('tps?page=' . $prevUri) ?>" class="page-link">« Sebelumnya</a></li>
+                    <?php else: ?>
+                    <li class="page-item disabled"><span class="page-link">« Sebelumnya</span></li>
+                    <?php endif; ?>
+
+                    <?php for ($i = 1; $i <= $pageCount; $i++): ?>
+                    <li class="page-item <?= $i == $page ? 'active' : '' ?>"><a href="<?= base_url('tps?page=' . $i) ?>" class="page-link"><?= $i ?></a></li>
+                    <?php endfor; ?>
+
+                    <?php $nextUri = $page < $pageCount ? ($page + 1) : null; ?>
+                    <?php if ($nextUri): ?>
+                    <li class="page-item"><a href="<?= base_url('tps?page=' . $nextUri) ?>" class="page-link">Berikutnya »</a></li>
+                    <?php else: ?>
+                    <li class="page-item disabled"><span class="page-link">Berikutnya »</span></li>
+                    <?php endif; ?>
+                </ul>
+            </nav>
+        </div>
+        <?php endif; ?>
+    </div>
+</div>
+           
 <script>
     // Fungsi Cetak Barcode Per TPS
     function cetakBarcode(kode, nama) {
@@ -247,5 +240,4 @@
         printWindow.document.close();
     }
 </script>
-</body>
-</html>
+<?= $this->endSection() ?> 

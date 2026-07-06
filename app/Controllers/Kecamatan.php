@@ -23,13 +23,17 @@ class Kecamatan extends BaseController
         // Ambil data dengan pagination
         $data['kecamatans'] = $kecamatanModel->paginate($perPage);
         $data['pager'] = $kecamatanModel->pager;
+        $data['active'] = 'kecamatan';
+        $data['title'] = 'Data Kecamatan - SIMTIS';
         
         return view('kecamatan/index', $data);
     }
 
     public function tambah()
     {
-        return view('kecamatan/tambah');
+        $data['active'] = 'kecamatan';
+        $data['title'] = 'Tambah Kecamatan - SIMTIS';
+        return view('kecamatan/tambah', $data);
     }
 
     public function proses()
@@ -62,6 +66,8 @@ class Kecamatan extends BaseController
     {
         $kecamatanModel = new KecamatanModel();
         $data['kecamatan'] = $kecamatanModel->find($id);
+        $data['active'] = 'kecamatan';
+        $data['title'] = 'Edit Kecamatan - SIMTIS';
 
         if (!$data['kecamatan']) {
             return redirect()->to('/kecamatan')->with('error', 'Data kecamatan tidak ditemukan!');

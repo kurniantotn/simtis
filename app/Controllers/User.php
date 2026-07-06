@@ -19,6 +19,8 @@ class User extends BaseController
     {
         $userModel = new UserModel();
         $data['users'] = $userModel->getAllWithRole();
+        $data['active'] = 'user';
+        $data['title'] = 'Data User - SIMTIS';
 
         return view('user/index', $data);
     }
@@ -27,6 +29,8 @@ class User extends BaseController
     {
         $roleModel = new RoleModel();
         $data['roles'] = $roleModel->findAll();
+        $data['active'] = 'user';
+        $data['title'] = 'Tambah User - SIMTIS';
         
         return view('user/tambah', $data);
     }
@@ -69,6 +73,8 @@ class User extends BaseController
 
         $data['user'] = $userModel->getByIdWithRole($id);
         $data['roles'] = $roleModel->findAll();
+        $data['active'] = 'user';
+        $data['title'] = 'Edit User - SIMTIS';
 
         if (!$data['user']) {
             return redirect()->to('/user')->with('error', 'User tidak ditemukan!');

@@ -18,21 +18,39 @@ class Tps extends BaseController
 
     public function index()
     {
-        $tpsModel = new TpsModel();
+        $model = new TpsModel();
+        $kecamatanModel = new KecamatanModel();
         
+        // Params pencarian
+        $q = $this->request->getVar('q') ?? '';
+        $kecamatan_filter = $this->request->getVar('kecamatan') ?? '';
+
+        // Pagination
         $perPage = 10;
         $page = (int) ($this->request->getVar('page') ?? 1);
         $offset = ($page - 1) * $perPage;
         
-        $total = $tpsModel->getTotalCount();
-        $tps = $tpsModel->getAllWithSopir();
-        $tps = array_slice($tps, $offset, $perPage);
+        // Get data dengan filter
+        if ($q || $kecamatan_filter) {
+            $allData = $model->search($q, $kecamatan_filter);
+        } else {
+            $allData = $model->getAllWithSopir();
+        }
         
-        $data['tps'] = $tps;
-        $data['pager'] = Services::pager();
+        $total = count($allData);
+        $pageCount = ceil($total / $perPage);
+        $data = array_slice($allData, $offset, $perPage);
+        
+        $data['tps'] = $data;
+        $data['kecamatan'] = $kecamatanModel->findAll();
+        $data['q'] = $q;
+        $data['kecamatan_filter'] = $kecamatan_filter;
         $data['total'] = $total;
         $data['perPage'] = $perPage;
         $data['page'] = $page;
+        $data['pageCount'] = $pageCount;
+        $data['active'] = 'tps'; // Untuk menu active
+        $data['title'] = 'Data TPS - SIMTIS';
 
         return view('tps/index', $data);
     }
@@ -49,6 +67,8 @@ class Tps extends BaseController
         $data['sopirs'] = $sopirModel->getAllWithTruck();
         $data['kecamatans'] = $kecamatanModel->findAll();
         $data['kode_baru'] = $kode_baru;
+        $data['active'] = 'tps'; // Untuk menu active
+        $data['title'] = 'Tambah TPS - SIMTIS';
 
         return view('tps/tambah', $data);
     }
@@ -111,6 +131,8 @@ class Tps extends BaseController
         $data['tps'] = $tpsModel->getByIdWithSopir($id);
         $data['sopirs'] = $sopirModel->getAllWithTruck();
         $data['kecamatans'] = $kecamatanModel->findAll();
+        $data['active'] = 'tps'; // Untuk menu active
+        $data['title'] = 'Edit TPS - SIMTIS';
 
         if (!$data['tps']) {
             return redirect()->to('/tps')->with('error', 'Data TPS tidak ditemukan!');
