@@ -8,14 +8,6 @@
     </a>
 </div>
 
-<?php if (session()->getFlashdata('error')): ?>
-    <div class="alert alert-danger"><?= session()->getFlashdata('error') ?></div>
-<?php endif; ?>
-
-<?php if (session()->getFlashdata('success')): ?>
-    <div class="alert alert-success"><?= session()->getFlashdata('success') ?></div>
-<?php endif; ?>
-
 <div class="card" style="max-width: 600px;">
     <div class="card-header">
         <h5 class="mb-0">Form Edit User</h5>

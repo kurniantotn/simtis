@@ -8,10 +8,6 @@
     </a>
 </div>
 
-<?php if (session()->getFlashdata('success')): ?>
-    <div class="alert alert-success"><?= session()->getFlashdata('success') ?></div>
-<?php endif; ?>
-
 <div class="row">
     <!-- Kolom Kiri: Scanner -->
     <div class="col-md-4">
@@ -107,13 +103,13 @@
                         <div class="col-md-4">
                             <div class="mb-3">
                                 <label class="form-label">Tgl Timbang 2</label>
-                                <input type="date" name="tanggal_timbang2" class="form-control">
+                                <input type="date" name="tanggal_timbang2" class="form-control" value="<?= date('Y-m-d') ?>" required>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="mb-3">
                                 <label class="form-label">Jam Timbang 2</label>
-                                <input type="time" name="jam_timbang2" class="form-control">
+                                <input type="time" name="jam_timbang2" class="form-control" value="<?= date('H:i') ?>" required>
                             </div>
                         </div>
                         <div class="col-md-4">
@@ -134,7 +130,7 @@
                         <div class="col-md-4">
                             <div class="mb-3">
                                 <label class="form-label">Harga/Kg (Rp)</label>
-                                <input type="text" id="harga" class="form-control text-end" placeholder="0" required oninput="formatAngka(this); hitung()">
+                                <input type="text" id="harga" class="form-control text-end" placeholder="0" oninput="formatAngka(this); hitung()">
                             </div>
                         </div>
                         <div class="col-md-4">
@@ -177,6 +173,15 @@
             'jenis' => $t['jenis'] ?? null
         ];
     }, $tps)) ?>;
+
+    // Data Truck (untuk ambil kapasitas sebagai default berat 2)
+    var trucksData = <?= json_encode(array_map(function($t) {
+        return [
+            'id' => $t['id'],
+            'nomor_polisi' => $t['nomor_polisi'] ?? '',
+            'kapasitas' => $t['kapasitas'] ?? 0
+        ];
+    }, $trucks)) ?>;
 
     // Format angka dengan titik (1.000)
     function formatAngka(input) {
@@ -224,6 +229,18 @@
             document.getElementById('id_tps').value = found.id;
             document.getElementById('id_sopir').value = found.id_sopir || '';
             document.getElementById('id_truck').value = found.id_truck || '';
+
+            // Isi default Berat 2 dari kapasitas truck yang terkait
+            if (found.id_truck) {
+                var truck = trucksData.find(function(t) { return t.id == found.id_truck; });
+                if (truck && truck.kapasitas) {
+                    document.getElementById('berat2').value = parseInt(truck.kapasitas).toLocaleString('id-ID');
+                } else {
+                    document.getElementById('berat2').value = '';
+                }
+            } else {
+                document.getElementById('berat2').value = '';
+            }
             
             // Tampilkan di panel info
             document.getElementById('displayTps').textContent = found.nama_tps + ' (' + found.kode + ')';

@@ -34,6 +34,9 @@ class Filters extends BaseFilters
         'forcehttps'    => ForceHTTPS::class,
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
+        'auth'          => \App\Filters\AuthFilter::class,
+        'admin'         => \App\Filters\AdminFilter::class,
+        'role_access'   => \App\Filters\RoleAccessFilter::class,
     ];
 
     /**
@@ -52,10 +55,10 @@ class Filters extends BaseFilters
     public array $required = [
         'before' => [
             'forcehttps', // Force Global Secure Requests
-            'pagecache',  // Web Page Caching
+            //'pagecache',  // Web Page Caching
         ],
         'after' => [
-            'pagecache',   // Web Page Caching
+            //'pagecache',   // Web Page Caching
             'performance', // Performance Metrics
             'toolbar',     // Debug Toolbar
         ],
@@ -72,6 +75,8 @@ class Filters extends BaseFilters
      */
     public array $globals = [
         'before' => [
+            'auth'        => ['except' => ['/', 'login', 'login/*', 'register', 'register/*']],
+            'role_access' => ['except' => ['/', 'login', 'login/*', 'register', 'register/*']],
             // 'honeypot',
             // 'csrf',
             // 'invalidchars',

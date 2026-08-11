@@ -10,9 +10,7 @@ class Timbangan extends BaseController
 {
     public function __construct()
     {
-        if (!session()->get('logged_in')) {
-            return redirect()->to('/login');
-        }
+        
     }
 
     public function index()
@@ -42,8 +40,10 @@ class Timbangan extends BaseController
     public function tambah()
     {
         $tpsModel = new TpsModel();
+        $truckModel = new TruckModel();
         
         $data['tps'] = $tpsModel->getAllWithSopir();
+        $data['trucks'] = $truckModel->findAll(); // ambil semua truck (id, nomor_polisi, jenis, kapasitas)
         $data['active'] = 'timbangan'; // Untuk menu active
         $data['title'] = 'Tambah Timbangan - SIMTIS';
         
@@ -101,15 +101,15 @@ class Timbangan extends BaseController
             'id_sopir' => !empty($id_sopir) ? $id_sopir : null,
             'tanggal_timbang1' => $tanggal_timbang1,
             'jam_timbang1' => $jam_timbang1,
-            'tanggal_timbang2' => !empty($tanggal_timbang2) ? $tanggal_timbang2 : null,
-            'jam_timbang2' => !empty($jam_timbang2) ? $jam_timbang2 : null,
+            'tanggal_timbang2' => $tanggal_timbang2,
+            'jam_timbang2' => $jam_timbang2,
             'berat1' => $berat1,
-            'berat2' => !empty($berat2) ? $berat2 : null,
+            'berat2' => $berat2,
             'berat_netto' => $berat_netto,
             'harga' => $harga,
             'total' => $total,
-            'relasi' => !empty($relasi) ? $relasi : null,
-            'keterangan' => !empty($keterangan) ? $keterangan : null,
+            'relasi' => $relasi,
+            'keterangan' => $keterangan,
         ];
 
         $model->update($id, $data);
@@ -146,20 +146,21 @@ class Timbangan extends BaseController
             'id_sopir' => !empty($id_sopir) ? $id_sopir : null,
             'tanggal_timbang1' => $tanggal_timbang1,
             'jam_timbang1' => $jam_timbang1,
-            'tanggal_timbang2' => !empty($tanggal_timbang2) ? $tanggal_timbang2 : null,
-            'jam_timbang2' => !empty($jam_timbang2) ? $jam_timbang2 : null,
+            'tanggal_timbang2' => $tanggal_timbang2,
+            'jam_timbang2' => $jam_timbang2,
             'berat1' => $berat1,
-            'berat2' => !empty($berat2) ? $berat2 : null,
+            'berat2' => $berat2,
             'berat_netto' => $berat_netto,
             'harga' => $harga,
             'total' => $total,
-            'relasi' => !empty($relasi) ? $relasi : null,
-            'keterangan' => !empty($keterangan) ? $keterangan : null,
+            'relasi' => $relasi,
+            'keterangan' => $keterangan,
         ];
 
         $model->save($data);
+        $id = $model->getInsertID();
 
-        return redirect()->to('/timbangan')->with('success', 'Data timbangan berhasil ditambahkan!');
+        return redirect()->to('/timbangan/struk/' . $id)->with('success', 'Data timbangan berhasil ditambahkan!');
     }
 
     public function hapus($id)
@@ -174,5 +175,20 @@ class Timbangan extends BaseController
         $model->delete($id);
 
         return redirect()->to('/timbangan')->with('success', 'Data berhasil dihapus!');
+    }
+
+    public function struk($id)
+    {
+        $model = new TimbanganModel();
+
+        $data['row'] = $model->getByIdWithRelations($id);
+
+        if (!$data['row']) {
+            return redirect()->to('/timbangan')->with('error', 'Data tidak ditemukan!');
+        }
+
+        $data['title'] = 'Struk Timbangan - SIMTIS';
+
+        return view('timbangan/struk', $data);
     }
 }

@@ -8,11 +8,6 @@
     </a>
 </div>
 
-<!-- ✅ Alert Error Custom -->
-<?php if (session()->getFlashdata('error')): ?>
-    <div class="alert alert-danger"><?= session()->getFlashdata('error') ?></div>
-<?php endif; ?>
-
 <!-- ✅ Tampilkan Semua Validation Errors -->
 <?php $errors = session()->getFlashdata('errors'); ?>
 <?php if (!empty($errors)): ?>

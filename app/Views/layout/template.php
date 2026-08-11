@@ -5,6 +5,7 @@ $active = $active ?? '';
 
 // daftar sub-menu yang termasuk grup Master
 $masterMenus = ['user', 'role', 'kecamatan', 'truck', 'sopir', 'tps'];
+$isLaporanActive = in_array($active ?? '', ['laporan', 'laporan_volume', 'laporan_pendapatan', 'laporan_transaksi']);
 $isMasterActive = in_array($active, $masterMenus);
 ?>
 
@@ -70,6 +71,7 @@ $isMasterActive = in_array($active, $masterMenus);
                     <i class="fas fa-home"></i> Dashboard
                 </a>
 
+                <?php if (is_admin() || is_adm()): ?>
                 <!-- Menu Master (parent) -->
                 <a href="#masterSubmenu"
                    class="menu-toggle <?= $isMasterActive ? 'active' : '' ?>"
@@ -100,21 +102,65 @@ $isMasterActive = in_array($active, $masterMenus);
                         <i class="fas fa-trash-alt"></i> Data TPS
                     </a>
                 </div>
-
+                <?php endif; ?>
+                <?php if (is_op() || is_admin()): ?>                
                 <a href="<?= base_url('timbangan') ?>" class="<?= $active == 'timbangan' ? 'active' : '' ?>">
                     <i class="fas fa-weight-hanging"></i> Timbangan
                 </a>
-                <a href="<?= base_url('laporan') ?>" class="<?= $active == 'laporan' ? 'active' : '' ?>">
-                    <i class="fas fa-file-alt"></i> Laporan
-                </a>
+                <?php endif; ?>
+                <?php if (is_kaupt() || is_admin() || is_kadin()): ?>
+                <a href="#laporanSubmenu"
+                    class="menu-toggle <?= $isLaporanActive ? 'active' : '' ?>"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    aria-expanded="<?= $isLaporanActive ? 'true' : 'false' ?>"
+                    aria-controls="laporanSubmenu">
+                        <span><i class="fas fa-file-alt"></i> Laporan</span>
+                        <i class="fas fa-chevron-down chevron"></i>
+                    </a>
+                    <div class="collapse submenu <?= $isLaporanActive ? 'show' : '' ?>" id="laporanSubmenu">
+                        <a href="<?= base_url('laporan') ?>" class="<?= $active == 'laporan' ? 'active' : '' ?>">
+                            <i class="fas fa-list"></i> Laporan Netto Sampah
+                        </a>
+                        <a href="<?= base_url('laporan/volume') ?>" class="<?= $active == 'laporan_volume' ? 'active' : '' ?>">
+                            <i class="fas fa-chart-bar"></i> Laporan Volume Sampah
+                        </a>
+                        <a href="<?= base_url('laporan/pendapatan') ?>" class="<?= $active == 'laporan_pendapatan' ? 'active' : '' ?>">
+                            <i class="fas fa-money-bill-wave"></i> Laporan Pendapatan
+                        </a>
+                        <a href="<?= base_url('laporan/transaksi') ?>" class="<?= $active == 'laporan_transaksi' ? 'active' : '' ?>">
+                            <i class="fas fa-exchange-alt"></i> Laporan Transaksi
+                        </a>
+                    </div>
+                <?php endif; ?>
+                <?php if (is_admin()): ?>                
+                    <a href="<?= base_url('backup') ?>" class="<?= $active == 'backup' ? 'active' : '' ?>">
+                        <i class="fas fa-hdd"></i> Backup & Restore
+                    </a>
+                <?php endif; ?>
                 <a href="<?= base_url('logout') ?>">
                     <i class="fas fa-sign-out-alt"></i> Logout
                 </a>
             </div>
-        </div>
+        </div>       
 
         <!-- Content -->
         <div class="col-md-10" style="padding: 20px;">
+            <!-- Alert Message -->
+            <?php if (session()->getFlashdata('success')): ?>
+                <div class="alert alert-success alert-dismissible fade show">
+                    <?= session()->getFlashdata('success') ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
+
+            <?php if (session()->getFlashdata('error')): ?>
+                <div class="alert alert-danger alert-dismissible fade show">
+                    <?= session()->getFlashdata('error') ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
+
             <?= $this->renderSection('content') ?>
         </div>
     </div>

@@ -8,10 +8,6 @@
     </a>
 </div>
 
-<?php if (session()->getFlashdata('error')): ?>
-    <div class="alert alert-danger"><?= session()->getFlashdata('error') ?></div>
-<?php endif; ?>
-
 <div class="card" style="max-width: 500px;">
     <div class="card-header">
         <h5 class="mb-0">Form Edit Kecamatan</h5>

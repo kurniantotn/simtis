@@ -11,14 +11,6 @@
     </div>
 </div>
 
-<!-- Alert Message -->
-<?php if (session()->getFlashdata('success')): ?>
-    <div class="alert alert-success alert-dismissible fade show">
-        <?= session()->getFlashdata('success') ?>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-<?php endif; ?>
-
 <!-- Statistics Cards -->
 <div class="row mb-4">
     <!-- Total User -->

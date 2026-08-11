@@ -334,4 +334,156 @@ class TimbanganModel extends Model
             ->where('timbangans.id', $id)
             ->first();
     }
+
+    // Ambil data untuk laporan (urut kronologis, dengan relasi TPS/Sopir/Truck)
+    public function getForLaporan($tglAwal, $tglAkhir)
+    {
+        return $this->db->table('timbangans t')
+            ->select('t.*, tp.nama_tps, tp.kode as kode_tps, tp.kecamatan, 
+                    s.nama_sopir, tr.nomor_polisi, tr.jenis as jenis_truck')
+            ->join('tps tp', 'tp.id = t.id_tps', 'left')
+            ->join('sopirs s', 's.id = t.id_sopir', 'left')
+            ->join('trucks tr', 'tr.id = t.id_truck', 'left')
+            ->where('t.tanggal_timbang1 >=', $tglAwal)
+            ->where('t.tanggal_timbang1 <=', $tglAkhir)
+            ->orderBy('t.tanggal_timbang1', 'ASC')
+            ->orderBy('t.jam_timbang1', 'ASC')
+            ->orderBy('t.id', 'ASC')
+            ->get()
+            ->getResultArray();
+    }
+
+    // Laporan volume sampah - dikelompokkan per periode (harian/bulanan/tahunan), opsional filter per TPS
+    public function getVolumeReport($periode, $tglAwal, $tglAkhir, $id_tps = null)
+    {
+        switch ($periode) {
+            case 'harian':
+                $periodeExpr = 'DATE(t.tanggal_timbang1)';
+                $labelExpr   = "DATE_FORMAT(t.tanggal_timbang1, '%d-%m-%Y')";
+                break;
+            case 'tahunan':
+                $periodeExpr = 'YEAR(t.tanggal_timbang1)';
+                $labelExpr   = 'YEAR(t.tanggal_timbang1)';
+                break;
+            case 'bulanan':
+            default:
+                $periodeExpr = "DATE_FORMAT(t.tanggal_timbang1, '%Y-%m')";
+                $labelExpr   = "DATE_FORMAT(t.tanggal_timbang1, '%m-%Y')";
+                break;
+        }
+
+        $builder = $this->db->table('timbangans t')
+            ->select("
+                {$periodeExpr} as periode_key,
+                {$labelExpr} as periode_label,
+                t.id_tps,
+                tp.nama_tps,
+                tp.kecamatan,
+                COUNT(t.id) as jumlah_transaksi,
+                SUM(t.berat_netto) as volume
+            ", false)
+            ->join('tps tp', 'tp.id = t.id_tps', 'left')
+            ->where('t.tanggal_timbang1 >=', $tglAwal)
+            ->where('t.tanggal_timbang1 <=', $tglAkhir);
+
+        if (!empty($id_tps)) {
+            $builder->where('t.id_tps', $id_tps);
+        }
+
+        $builder->groupBy($periodeExpr, false)
+            ->groupBy('t.id_tps')
+            ->orderBy('periode_key', 'ASC')
+            ->orderBy('tp.nama_tps', 'ASC');
+
+        return $builder->get()->getResultArray();
+    }
+
+    // Laporan pendapatan - dikelompokkan per periode (harian/bulanan/tahunan), opsional filter per TPS
+    public function getPendapatanReport($periode, $tglAwal, $tglAkhir, $id_tps = null)
+    {
+        switch ($periode) {
+            case 'harian':
+                $periodeExpr = 'DATE(t.tanggal_timbang1)';
+                $labelExpr   = "DATE_FORMAT(t.tanggal_timbang1, '%d-%m-%Y')";
+                break;
+            case 'tahunan':
+                $periodeExpr = 'YEAR(t.tanggal_timbang1)';
+                $labelExpr   = 'YEAR(t.tanggal_timbang1)';
+                break;
+            case 'bulanan':
+            default:
+                $periodeExpr = "DATE_FORMAT(t.tanggal_timbang1, '%Y-%m')";
+                $labelExpr   = "DATE_FORMAT(t.tanggal_timbang1, '%m-%Y')";
+                break;
+        }
+
+        $builder = $this->db->table('timbangans t')
+            ->select("
+                {$periodeExpr} as periode_key,
+                {$labelExpr} as periode_label,
+                t.id_tps,
+                tp.nama_tps,
+                tp.kecamatan,
+                COUNT(t.id) as jumlah_transaksi,
+                SUM(t.berat_netto) as volume,
+                SUM(t.total) as pendapatan
+            ", false)
+            ->join('tps tp', 'tp.id = t.id_tps', 'left')
+            ->where('t.tanggal_timbang1 >=', $tglAwal)
+            ->where('t.tanggal_timbang1 <=', $tglAkhir);
+
+        if (!empty($id_tps)) {
+            $builder->where('t.id_tps', $id_tps);
+        }
+
+        $builder->groupBy($periodeExpr, false)
+            ->groupBy('t.id_tps')
+            ->orderBy('periode_key', 'ASC')
+            ->orderBy('tp.nama_tps', 'ASC');
+
+        return $builder->get()->getResultArray();
+    }
+
+    // Laporan transaksi - detail per transaksi, filter opsional: truck, sopir, relasi, rentang tanggal
+    public function getTransaksiReport($id_truck = null, $id_sopir = null, $relasi = null, $tglAwal = null, $tglAkhir = null)
+    {
+        $builder = $this->db->table('timbangans t')
+            ->select('t.*, tp.nama_tps, tp.kecamatan, s.nama_sopir, s.nomor_handphone, tr.nomor_polisi, tr.jenis as jenis_truck')
+            ->join('tps tp', 'tp.id = t.id_tps', 'left')
+            ->join('sopirs s', 's.id = t.id_sopir', 'left')
+            ->join('trucks tr', 'tr.id = t.id_truck', 'left');
+
+        if (!empty($id_truck)) {
+            $builder->where('t.id_truck', $id_truck);
+        }
+        if (!empty($id_sopir)) {
+            $builder->where('t.id_sopir', $id_sopir);
+        }
+        if (!empty($relasi)) {
+            $builder->where('t.relasi', $relasi);
+        }
+        if (!empty($tglAwal)) {
+            $builder->where('t.tanggal_timbang1 >=', $tglAwal);
+        }
+        if (!empty($tglAkhir)) {
+            $builder->where('t.tanggal_timbang1 <=', $tglAkhir);
+        }
+
+        $builder->orderBy('t.tanggal_timbang1', 'ASC')->orderBy('t.jam_timbang1', 'ASC');
+
+        return $builder->get()->getResultArray();
+    }
+
+    // Daftar relasi unik (untuk dropdown filter)
+    public function getDistinctRelasi()
+    {
+        return $this->db->table('timbangans')
+            ->select('relasi')
+            ->where('relasi IS NOT NULL')
+            ->where('relasi !=', '')
+            ->groupBy('relasi')
+            ->orderBy('relasi', 'ASC')
+            ->get()
+            ->getResultArray();
+    }
 }

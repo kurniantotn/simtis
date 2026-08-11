@@ -10,9 +10,7 @@ class User extends BaseController
 {
     public function __construct()
     {
-        if (!session()->get('logged_in')) {
-            return redirect()->to('/login');
-        }
+       
     }
 
     public function index()

@@ -8,10 +8,6 @@
     </a>
 </div>
 
-<?php if (session()->getFlashdata('success')): ?>
-    <div class="alert alert-success"><?= session()->getFlashdata('success') ?></div>
-<?php endif; ?>
-
 <div class="card">
     <div class="card-body">
         <table class="table table-bordered table-hover">
@@ -30,7 +26,7 @@
                     <th class="text-end">Netto</th>
                     <th class="text-end">Harga</th>
                     <th class="text-end">Total</th>
-                    <th width="100">Aksi</th>
+                    <th width="130">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -81,6 +77,9 @@
                         <!-- Total - Rata Kanan Bold -->
                         <td class="text-end"><strong><?= number_format($data['total'] ?? 0, 0, ',', '.') ?></strong></td>
                         <td class="text-center">
+                            <a href="<?= base_url('timbangan/struk/' . $data['id']) ?>" class="btn btn-sm btn-info" target="_blank" title="Cetak Struk">
+                                <i class="fas fa-print"></i>
+                            </a>
                             <a href="<?= base_url('timbangan/edit/' . $data['id']) ?>" class="btn btn-sm btn-warning">
                                 <i class="fas fa-edit"></i>
                             </a>

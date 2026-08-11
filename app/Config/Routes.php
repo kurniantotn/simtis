@@ -1,7 +1,9 @@
 <?php
 
 // Routing Login
-$routes->get('/', 'Login::index');
+$routes->get('/', static function () {
+    return redirect()->to('/login');
+});
 $routes->get('/login', 'Login::index');
 $routes->post('/login/process', 'Login::process');
 $routes->get('/logout', 'Login::logout');
@@ -78,6 +80,7 @@ $routes->get('timbangan/edit/(:num)', 'Timbangan::edit/$1');
 $routes->post('timbangan/update/(:num)', 'Timbangan::update/$1');
 $routes->post('timbangan/proses', 'Timbangan::proses');
 $routes->get('timbangan/hapus/(:num)', 'Timbangan::hapus/$1');
+$routes->get('timbangan/struk/(:num)', 'Timbangan::struk/$1');
 
 $routes->post('tps/generate-kode', 'Tps::generateKode');
 
@@ -85,7 +88,7 @@ $routes->post('tps/generate-kode', 'Tps::generateKode');
 $routes->post('tps/cari-kode', 'Tps::cariKode');
 
 // Laporan
-$routes->get('laporan', 'Laporan::index');
+/*$routes->get('laporan', 'Laporan::index');
 $routes->get('laporan/harian', 'Laporan::harian');
 $routes->get('laporan/bulanan', 'Laporan::bulanan');
 $routes->get('laporan/tahunan', 'Laporan::tahunan');
@@ -98,4 +101,31 @@ $routes->get('laporan/csvTahunan', 'Laporan::csvTahunan');
 // Export PDF
 $routes->get('laporan/pdfHarian', 'Laporan::pdfHarian');
 $routes->get('laporan/pdfBulanan', 'Laporan::pdfBulanan');
-$routes->get('laporan/pdfTahunan', 'Laporan::pdfTahunan');
+$routes->get('laporan/pdfTahunan', 'Laporan::pdfTahunan');*/
+
+$routes->get('laporan', 'Laporan::index');
+$routes->get('laporan/excel', 'Laporan::excel');
+$routes->get('laporan/pdf', 'Laporan::pdf');
+//laporan volume
+$routes->get('laporan/volume', 'Laporan::volume');
+$routes->get('laporan/volume/excel', 'Laporan::volumeExcel');
+$routes->get('laporan/volume/pdf', 'Laporan::volumePdf');
+//laporan pendapatan
+$routes->get('laporan/pendapatan', 'Laporan::pendapatan');
+$routes->get('laporan/pendapatan/excel', 'Laporan::pendapatanExcel');
+$routes->get('laporan/pendapatan/pdf', 'Laporan::pendapatanPdf');
+//laporan transaksi
+$routes->get('laporan/transaksi', 'Laporan::transaksi');
+$routes->get('laporan/transaksi/excel', 'Laporan::transaksiExcel');
+$routes->get('laporan/transaksi/pdf', 'Laporan::transaksiPdf');
+
+//BACKUP dan RESTORE
+$routes->group('backup', ['filter' => 'admin'], function ($routes) {
+    $routes->get('', 'Backup::index');
+    $routes->get('unduh', 'Backup::backup');
+    $routes->post('simpan', 'Backup::backupSimpan');
+    $routes->get('download/(:any)', 'Backup::download/$1');
+    $routes->get('hapus/(:any)', 'Backup::hapusBackup/$1');
+    $routes->post('restore', 'Backup::restore');
+    $routes->post('restore-server/(:any)', 'Backup::restoreDariServer/$1');
+});

@@ -45,6 +45,7 @@ class Login extends BaseController
                 'id_user'   => $user['id'],
                 'nama'      => $user['nama'],
                 'email'     => $user['email'],
+                'role'      => $user['role'],
                 'logged_in' => true
             ];
 

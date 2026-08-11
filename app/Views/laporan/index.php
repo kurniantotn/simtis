@@ -1,129 +1,114 @@
 <?= $this->extend('layout/template') ?>
 
 <?= $this->section('content') ?>
-
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h4><i class="fas fa-file-alt"></i> Laporan</h4>
+    <h4><i class="fas fa-file-alt"></i> Laporan Netto Sampah</h4>
 </div>
-    
-<div class="row mt-4">
-    <!-- Laporan Harian -->
-    <div class="col-md-4">
-        <div class="card border-primary mb-4">
-            <div class="card-header bg-primary text-white">
-                <h5 class="mb-0"><i class="fas fa-calendar-day"></i> Laporan Harian</h5>
-            </div>
-            <div class="card-body">
-                <form action="<?= base_url('laporan/harian') ?>" method="GET">
-                    <div class="mb-3">
-                        <label class="form-label">Pilih Tanggal</label>
-                        <input type="date" name="tanggal" class="form-control" value="<?= date('Y-m-d') ?>">
-                    </div>
-                    <div class="d-grid gap-2">
-                        <button type="submit" class="btn btn-primary">Tampilkan</button>
-                        <a href="<?= base_url('laporan/csvHarian?tanggal=' . date('Y-m-d')) ?>" class="btn btn-success"><i class="fas fa-file-csv"></i> Export CSV</a>
-                        <a href="<?= base_url('laporan/pdfHarian?tanggal=' . date('Y-m-d')) ?>" class="btn btn-danger"><i class="fas fa-file-pdf"></i> Export PDF</a>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
 
-    <!-- Laporan Bulanan -->
-    <div class="col-md-4">
-        <div class="card border-success mb-4">
-            <div class="card-header bg-success text-white">
-                <h5 class="mb-0"><i class="fas fa-calendar-alt"></i> Laporan Bulanan</h5>
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" action="<?= base_url('laporan') ?>" class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label">Bulan</label>
+                <select name="bulan" class="form-select">
+                    <?php
+                    $namaBulanList = [1=>'Januari',2=>'Februari',3=>'Maret',4=>'April',5=>'Mei',6=>'Juni',7=>'Juli',8=>'Agustus',9=>'September',10=>'Oktober',11=>'November',12=>'Desember'];
+                    foreach ($namaBulanList as $num => $nm): ?>
+                        <option value="<?= $num ?>" <?= $num == $bulan ? 'selected' : '' ?>><?= $nm ?></option>
+                    <?php endforeach; ?>
+                </select>
             </div>
-            <div class="card-body">
-                <form action="<?= base_url('laporan/bulanan') ?>" method="GET">
-                    <div class="mb-3">
-                        <label class="form-label">Pilih Bulan</label>
-                        <select name="bulan" class="form-control">
-                            <?php for($i = 1; $i <= 12; $i++): ?>
-                            <option value="<?= sprintf('%02d', $i) ?>" <?= date('m') == sprintf('%02d', $i) ? 'selected' : '' ?>><?= bulanindo($i) ?></option>
-                            <?php endfor; ?>
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Pilih Tahun</label>
-                        <select name="tahun" class="form-control">
-                            <?php for($i = date('Y'); $i >= date('Y') - 5; $i--): ?>
-                            <option value="<?= $i ?>" <?= date('Y') == $i ? 'selected' : '' ?>><?= $i ?></option>
-                            <?php endfor; ?>
-                        </select>
-                    </div>
-                    <div class="d-grid gap-2">
-                        <button type="submit" class="btn btn-success">Tampilkan</button>
-                        <a href="<?= base_url('laporan/csvBulanan?bulan=' . date('m') . '&tahun=' . date('Y')) ?>" class="btn btn-success"><i class="fas fa-file-csv"></i> Export CSV</a>
-                        <a href="<?= base_url('laporan/pdfBulanan?bulan=' . date('m') . '&tahun=' . date('Y')) ?>" class="btn btn-danger"><i class="fas fa-file-pdf"></i> Export PDF</a>
-                    </div>
-                </form>
+            <div class="col-md-3">
+                <label class="form-label">Tahun</label>
+                <select name="tahun" class="form-select">
+                    <?php for ($y = date('Y'); $y >= date('Y') - 5; $y--): ?>
+                        <option value="<?= $y ?>" <?= $y == $tahun ? 'selected' : '' ?>><?= $y ?></option>
+                    <?php endfor; ?>
+                </select>
             </div>
-        </div>
-    </div>
-
-    <!-- Laporan Tahunan -->
-    <div class="col-md-4">
-        <div class="card border-warning mb-4">
-            <div class="card-header bg-warning text-dark">
-                <h5 class="mb-0"><i class="fas fa-calendar"></i> Laporan Tahunan</h5>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-secondary w-100">
+                    <i class="fas fa-search"></i> Tampilkan
+                </button>
             </div>
-            <div class="card-body">
-                <form action="<?= base_url('laporan/tahunan') ?>" method="GET">
-                    <div class="mb-3">
-                        <label class="form-label">Pilih Tahun</label>
-                        <select name="tahun" class="form-control">
-                            <?php for($i = date('Y'); $i >= date('Y') - 5; $i--): ?>
-                            <option value="<?= $i ?>" <?= date('Y') == $i ? 'selected' : '' ?>><?= $i ?></option>
-                            <?php endfor; ?>
-                        </select>
-                    </div>
-                    <div class="d-grid gap-2">
-                        <button type="submit" class="btn btn-warning">Tampilkan</button>
-                        <a href="<?= base_url('laporan/csvTahunan?tahun=' . date('Y')) ?>" class="btn btn-success"><i class="fas fa-file-csv"></i> Export CSV</a>
-                        <a href="<?= base_url('laporan/pdfTahunan?tahun=' . date('Y')) ?>" class="btn btn-danger"><i class="fas fa-file-pdf"></i> Export PDF</a>
-                    </div>
-                </form>
+            <div class="col-md-2">
+                <a href="<?= base_url('laporan/excel?bulan=' . $bulan . '&tahun=' . $tahun) ?>" class="btn btn-success w-100">
+                    <i class="fas fa-file-excel"></i> Excel
+                </a>
             </div>
-        </div>
+            <div class="col-md-2">
+                <a href="<?= base_url('laporan/pdf?bulan=' . $bulan . '&tahun=' . $tahun) ?>" class="btn btn-danger w-100" target="_blank">
+                    <i class="fas fa-file-pdf"></i> PDF
+                </a>
+            </div>
+        </form>
     </div>
 </div>
 
-<!-- Summary Cards -->
-<div class="row mt-4">
-    <div class="col-md-4">
-        <div class="card bg-primary text-white">
-            <div class="card-body">
-                <h6 class="mb-0">Total Transaksi Hari Ini</h6>
-                <h2 class="mb-0"><?= number_format($jumlah_hari_ini ?? 0) ?></h2>
+<div class="card">
+    <div class="card-body">
+        <h5 class="text-center">LAPORAN NETTO SAMPAH TPA DADAPAN TH. <?= $tahun ?></h5>
+
+        <?php if (empty($groups)): ?>
+            <p class="text-center text-muted">Tidak ada data pada periode ini.</p>
+        <?php endif; ?>
+
+        <?php foreach ($groups as $g): ?>
+            <h6 class="text-center mt-4"><?= $namaBulan ?>  <?= $g['label'] ?></h6>
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm" style="font-size: 12px;">
+                    <thead class="table-light text-center">
+                        <tr>
+                            <th>No</th>
+                            <th>Ticket</th>
+                            <th>Tgl. Timbang I</th>
+                            <th>Jam. Timbang I</th>
+                            <th>Tgl. Timbang II</th>
+                            <th>Jam Timbang II</th>
+                            <th>Truck</th>
+                            <th>Nama Barang</th>
+                            <th>Supir</th>
+                            <th>Relasi</th>
+                            <th>Berat I</th>
+                            <th>Berat II</th>
+                            <th>Berat Nett</th>
+                            <th>Harga/Kg</th>
+                            <th>Total / Kg</th>
+                            <th>Keterangan / Kecamatan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($g['rows'] as $r): ?>
+                        <tr class="text-center">
+                            <td><?= $r['no'] ?></td>
+                            <td><?= $r['ticket'] ?></td>
+                            <td><?= !empty($r['tanggal_timbang1']) ? date('d/m/Y', strtotime($r['tanggal_timbang1'])) : '-' ?></td>
+                            <td><?= !empty($r['jam_timbang1']) ? substr($r['jam_timbang1'], 0, 5) : '-' ?></td>
+                            <td><?= !empty($r['tanggal_timbang2']) ? date('d/m/Y', strtotime($r['tanggal_timbang2'])) : '-' ?></td>
+                            <td><?= !empty($r['jam_timbang2']) ? substr($r['jam_timbang2'], 0, 5) : '-' ?></td>
+                            <td><?= $r['nomor_polisi'] ?? '-' ?></td>
+                            <td class="text-start"><?= $r['nama_tps'] ?? '-' ?></td>
+                            <td><?= $r['nama_sopir'] ?? '-' ?></td>
+                            <td class="text-start"><?= $r['relasi'] ?? '-' ?></td>
+                            <td class="text-end"><?= number_format($r['berat1'] ?? 0, 0, ',', '.') ?></td>
+                            <td class="text-end"><?= number_format($r['berat2'] ?? 0, 0, ',', '.') ?></td>
+                            <td class="text-end"><?= number_format($r['berat_netto'] ?? 0, 0, ',', '.') ?></td>
+                            <td class="text-end"><?= $r['harga'] !== null ? number_format($r['harga'], 0, ',', '.') : '-' ?></td>
+                            <td class="text-end"><?= $r['total'] !== null ? number_format($r['total'], 0, ',', '.') : '-' ?></td>
+                            <td class="text-start"><?= $r['kecamatan'] ?? '-' ?></td>
+                        </tr>
+                        <?php endforeach; ?>
+                        <tr class="fw-bold">
+                            <td colspan="12" class="text-center">TOTAL</td>
+                            <td class="text-end"><?= number_format($g['totalNetto'], 0, ',', '.') ?></td>
+                            <td></td>
+                            <td class="text-end"><?= number_format($g['totalUang'], 0, ',', '.') ?></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card bg-success text-white">
-            <div class="card-body">
-                <h6 class="mb-0">Total Netto Bulan Ini</h6>
-                <h2 class="mb-0"><?= number_format($netto_bulan_ini ?? 0) ?> Kg</h2>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card bg-warning text-dark">
-            <div class="card-body">
-                <h6 class="mb-0">Total Pendapatan Tahun Ini</h6>
-                <h2 class="mb-0">Rp <?= number_format($total_tahun_ini ?? 0) ?></h2>
-            </div>
-        </div>
+        <?php endforeach; ?>
     </div>
 </div>
-    
-<?php
-// Helper bulan indo
-function bulanindo($bulan) {
-    $nama = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-    return $nama[(int)$bulan];
-}
-?>
-
 <?= $this->endSection() ?>
