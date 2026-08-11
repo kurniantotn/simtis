@@ -181,7 +181,7 @@ class Timbangan extends BaseController
     {
         $model = new TimbanganModel();
 
-        $data['row'] = $model->getByIdWithRelations($id);
+        $data['row'] = $model->getByIdWithRelations($id);       
 
         if (!$data['row']) {
             return redirect()->to('/timbangan')->with('error', 'Data tidak ditemukan!');

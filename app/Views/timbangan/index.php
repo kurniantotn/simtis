@@ -10,90 +10,92 @@
 
 <div class="card">
     <div class="card-body">
-        <table class="table table-bordered table-hover">
-            <thead class="table-light">
-                <tr>
-                    <th>No</th>
-                    <th>Ticket</th>
-                    <th>TPS</th>
-                    <th>Kecamatan</th>
-                    <th>Sopir</th>
-                    <th>Truck</th>
-                    <th>Tgl/Jam 1</th>
-                    <th>Tgl/Jam 2</th>
-                    <th class="text-end">Berat 1</th>
-                    <th class="text-end">Berat 2</th>
-                    <th class="text-end">Netto</th>
-                    <th class="text-end">Harga</th>
-                    <th class="text-end">Total</th>
-                    <th width="130">Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php if (!empty($timbangan)): ?>
-                    <?php $no = ($page - 1) * $perPage + 1; ?>
-                    <?php foreach ($timbangan as $data): ?>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
                     <tr>
-                        <td class="text-center"><?= $no++ ?></td>
-                        <td><code><?= $data['ticket'] ?></code></td>
-                        <td><strong><?= $data['nama_tps'] ?? '-' ?></strong></td>
-                        <td><?= $data['kecamatan'] ?? '-' ?></td>
-                        <td><?= $data['nama_sopir'] ?? '-' ?></td>
-                        <td>
-                            <?php if (!empty($data['nomor_polisi'])): ?>
-                                <span class="badge bg-dark"><?= $data['nomor_polisi'] ?></span>
-                            <?php else: ?>
-                                <span class="text-muted">-</span>
-                            <?php endif; ?>
-                        </td>
-                        <td>
-                            <?php if (!empty($data['tanggal_timbang1'])): ?>
-                                <?= $data['tanggal_timbang1'] ?> <?= $data['jam_timbang1'] ?? '' ?>
-                            <?php else: ?>
-                                <span class="text-muted">-</span>
-                            <?php endif; ?>
-                        </td>
-                        <td>
-                            <?php if (!empty($data['tanggal_timbang2'])): ?>
-                                <?= $data['tanggal_timbang2'] ?> <?= $data['jam_timbang2'] ?? '' ?>
-                            <?php else: ?>
-                                <span class="text-muted">-</span>
-                            <?php endif; ?>
-                        </td>
-                        <!-- Berat 1 - Rata Kanan -->
-                        <td class="text-end"><?= number_format($data['berat1'] ?? 0, 0, ',', '.') ?></td>
-                        <!-- Berat 2 - Rata Kanan -->
-                        <td class="text-end">
-                            <?php if (!empty($data['berat2'])): ?>
-                                <?= number_format($data['berat2'], 0, ',', '.') ?>
-                            <?php else: ?>
-                                <span class="text-muted">-</span>
-                            <?php endif; ?>
-                        </td>
-                        <!-- Netto - Rata Kanan Bold -->
-                        <td class="text-end"><strong><?= number_format($data['berat_netto'] ?? 0, 0, ',', '.') ?></strong></td>
-                        <!-- Harga - Rata Kanan -->
-                        <td class="text-end"><?= number_format($data['harga'] ?? 0, 0, ',', '.') ?></td>
-                        <!-- Total - Rata Kanan Bold -->
-                        <td class="text-end"><strong><?= number_format($data['total'] ?? 0, 0, ',', '.') ?></strong></td>
-                        <td class="text-center">
-                            <a href="<?= base_url('timbangan/struk/' . $data['id']) ?>" class="btn btn-sm btn-info" target="_blank" title="Cetak Struk">
-                                <i class="fas fa-print"></i>
-                            </a>
-                            <a href="<?= base_url('timbangan/edit/' . $data['id']) ?>" class="btn btn-sm btn-warning">
-                                <i class="fas fa-edit"></i>
-                            </a>
-                            <a href="<?= base_url('timbangan/hapus/' . $data['id']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Yakin hapus?')">
-                                <i class="fas fa-trash"></i>
-                            </a>
-                        </td>
+                        <th>No</th>
+                        <th>Ticket</th>
+                        <th>TPS</th>
+                        <th>Kecamatan</th>
+                        <th>Sopir</th>
+                        <th>Truck</th>
+                        <th>Tgl/Jam 1</th>
+                        <th>Tgl/Jam 2</th>
+                        <th class="text-end">Berat 1</th>
+                        <th class="text-end">Berat 2</th>
+                        <th class="text-end">Netto</th>
+                        <th class="text-end">Harga</th>
+                        <th class="text-end">Total</th>
+                        <th width="130">Aksi</th>
                     </tr>
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <tr><td colspan="14" class="text-center">Belum ada data</td></tr>
-                <?php endif; ?>
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    <?php if (!empty($timbangan)): ?>
+                        <?php $no = ($page - 1) * $perPage + 1; ?>
+                        <?php foreach ($timbangan as $data): ?>
+                        <tr>
+                            <td class="text-center"><?= $no++ ?></td>
+                            <td><code><?= $data['ticket'] ?></code></td>
+                            <td><strong><?= $data['nama_tps'] ?? '-' ?></strong></td>
+                            <td><?= $data['kecamatan'] ?? '-' ?></td>
+                            <td><?= $data['nama_sopir'] ?? '-' ?></td>
+                            <td>
+                                <?php if (!empty($data['nomor_polisi'])): ?>
+                                    <span class="badge bg-dark"><?= $data['nomor_polisi'] ?></span>
+                                <?php else: ?>
+                                    <span class="text-muted">-</span>
+                                <?php endif; ?>
+                            </td>
+                            <td>
+                                <?php if (!empty($data['tanggal_timbang1'])): ?>
+                                    <?= $data['tanggal_timbang1'] ?> <?= $data['jam_timbang1'] ?? '' ?>
+                                <?php else: ?>
+                                    <span class="text-muted">-</span>
+                                <?php endif; ?>
+                            </td>
+                            <td>
+                                <?php if (!empty($data['tanggal_timbang2'])): ?>
+                                    <?= $data['tanggal_timbang2'] ?> <?= $data['jam_timbang2'] ?? '' ?>
+                                <?php else: ?>
+                                    <span class="text-muted">-</span>
+                                <?php endif; ?>
+                            </td>
+                            <!-- Berat 1 - Rata Kanan -->
+                            <td class="text-end"><?= number_format($data['berat1'] ?? 0, 0, ',', '.') ?></td>
+                            <!-- Berat 2 - Rata Kanan -->
+                            <td class="text-end">
+                                <?php if (!empty($data['berat2'])): ?>
+                                    <?= number_format($data['berat2'], 0, ',', '.') ?>
+                                <?php else: ?>
+                                    <span class="text-muted">-</span>
+                                <?php endif; ?>
+                            </td>
+                            <!-- Netto - Rata Kanan Bold -->
+                            <td class="text-end"><strong><?= number_format($data['berat_netto'] ?? 0, 0, ',', '.') ?></strong></td>
+                            <!-- Harga - Rata Kanan -->
+                            <td class="text-end"><?= number_format($data['harga'] ?? 0, 0, ',', '.') ?></td>
+                            <!-- Total - Rata Kanan Bold -->
+                            <td class="text-end"><strong><?= number_format($data['total'] ?? 0, 0, ',', '.') ?></strong></td>
+                            <td class="text-center">
+                                <a href="<?= base_url('timbangan/struk/' . $data['id']) ?>" class="btn btn-sm btn-info" target="_blank" title="Cetak Struk">
+                                    <i class="fas fa-print"></i>
+                                </a>
+                                <a href="<?= base_url('timbangan/edit/' . $data['id']) ?>" class="btn btn-sm btn-warning">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="<?= base_url('timbangan/hapus/' . $data['id']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Yakin hapus?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr><td colspan="14" class="text-center">Belum ada data</td></tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
 
         <?php 
         $pageCount = ceil($total / $perPage);

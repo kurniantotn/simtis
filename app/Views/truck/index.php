@@ -10,47 +10,48 @@
 
 <div class="card">
     <div class="card-body">
-        <table class="table table-bordered table-hover">
-            <thead class="table-light">
-                <tr>
-                    <th width="50">No</th>
-                    <th>Nomor Polisi</th>
-                    <th>Jenis Truk</th>
-                    <th>Kapasitas (Kg)</th>
-                    <th>Tanggal</th>
-                    <th width="200">Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php if (!empty($trucks)): ?>
-                    <?php 
-                    $perPage = 10;
-                    $page = $pager->getCurrentPage() ?? 1;
-                    $no = ($page - 1) * $perPage + 1;
-                    ?>
-                    <?php foreach ($trucks as $truck): ?>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
                     <tr>
-                        <td class="text-center"><?= $no++ ?></td>
-                        <td><strong><?= $truck['nomor_polisi'] ?></strong></td>
-                        <td><?= $truck['jenis'] ?></td>
-                        <td><?= number_format($truck['kapasitas'], 0, ',', '.') ?> Kg</td>
-                        <td><?= date('d-m-Y', strtotime($truck['created_at'])) ?></td>
-                        <td class="text-center">
-                            <a href="<?= base_url('truck/edit/' . $truck['id']) ?>" class="btn btn-sm btn-warning">
-                                <i class="fas fa-edit"></i> Edit
-                            </a>
-                            <a href="<?= base_url('truck/hapus/' . $truck['id']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Yakin hapus <?= $truck['nomor_polisi'] ?>?')">
-                                <i class="fas fa-trash"></i> Hapus
-                            </a>
-                        </td>
+                        <th width="50">No</th>
+                        <th>Nomor Polisi</th>
+                        <th>Jenis Truk</th>
+                        <th>Kapasitas (Kg)</th>
+                        <th>Tanggal</th>
+                        <th width="200">Aksi</th>
                     </tr>
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <tr><td colspan="6" class="text-center">Belum ada data truk</td></tr>
-                <?php endif; ?>
-            </tbody>
-        </table>
-
+                </thead>
+                <tbody>
+                    <?php if (!empty($trucks)): ?>
+                        <?php 
+                        $perPage = 10;
+                        $page = $pager->getCurrentPage() ?? 1;
+                        $no = ($page - 1) * $perPage + 1;
+                        ?>
+                        <?php foreach ($trucks as $truck): ?>
+                        <tr>
+                            <td class="text-center"><?= $no++ ?></td>
+                            <td><strong><?= $truck['nomor_polisi'] ?></strong></td>
+                            <td><?= $truck['jenis'] ?></td>
+                            <td><?= number_format($truck['kapasitas'], 0, ',', '.') ?> Kg</td>
+                            <td><?= date('d-m-Y', strtotime($truck['created_at'])) ?></td>
+                            <td class="text-center">
+                                <a href="<?= base_url('truck/edit/' . $truck['id']) ?>" class="btn btn-sm btn-warning">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <a href="<?= base_url('truck/hapus/' . $truck['id']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Yakin hapus <?= $truck['nomor_polisi'] ?>?')">
+                                    <i class="fas fa-trash"></i> Hapus
+                                </a>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr><td colspan="6" class="text-center">Belum ada data truk</td></tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
         <!-- Pagination -->
         <?php 
         $total = $pager->getTotal() ?? 0;

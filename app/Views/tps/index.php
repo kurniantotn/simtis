@@ -49,66 +49,67 @@
 <!-- Tabel Data -->
 <div class="card">
     <div class="card-body">
-        <table class="table table-bordered table-hover">
-            <thead class="table-light">
-                <tr>
-                    <th width="50">No</th>
-                    <th>Kode</th>
-                    <th>Nama TPS</th>
-                    <th>Kecamatan</th>
-                    <th>Sopir</th>
-                    <th>Nomor HP</th>
-                    <th>Truk</th>
-                    <th width="180">Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php if (!empty($tps)): ?>
-                    <?php 
-                    $no = 1;
-                    ?>
-                    <?php foreach ($tps as $data): ?>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
                     <tr>
-                        <td class="text-center"><?= $no++ ?></td>
-                        <td>
-                            <?php if (!empty($data['kode'])): ?>
-                                <span class="badge bg-primary cursor-pointer" onclick="cetakBarcode('<?= $data['kode'] ?>', '<?= $data['nama_tps'] ?>')" title="Klik untuk cetak barcode">
-                                    <?= $data['kode'] ?>
-                                </span>
-                            <?php else: ?>
-                                <span class="text-muted">-</span>
-                            <?php endif; ?>
-                        </td>
-                        <td><strong><?= $data['nama_tps'] ?></strong></td>
-                        <td><?= $data['kecamatan'] ?? '-' ?></td>
-                        <td><?= $data['nama_sopir'] ?? '<span class="text-muted">-</span>' ?></td>
-                        <td><?= $data['nomor_handphone'] ?? '-' ?></td>
-                        <td>
-                            <?php if (!empty($data['nomor_polisi'])): ?>
-                                <span class="badge bg-dark"><?= $data['nomor_polisi'] ?></span>
-                            <?php else: ?>
-                                <span class="text-muted">-</span>
-                            <?php endif; ?>
-                        </td>
-                        <td class="text-center">
-                            <button type="button" class="btn btn-sm btn-success" onclick="cetakBarcode('<?= $data['kode'] ?? '' ?>', '<?= $data['nama_tps'] ?>')" title="Cetak Barcode">
-                                <i class="fas fa-barcode"></i>
-                            </button>
-                            <a href="<?= base_url('tps/edit/' . $data['id']) ?>" class="btn btn-sm btn-warning" title="Edit">
-                                <i class="fas fa-edit"></i>
-                            </a>
-                            <a href="<?= base_url('tps/hapus/' . $data['id']) ?>" class="btn btn-sm btn-danger" title="Hapus" onclick="return confirm('Yakin hapus <?= $data['nama_tps'] ?>?')">
-                                <i class="fas fa-trash"></i>
-                            </a>
-                        </td>
+                        <th width="50">No</th>
+                        <th>Kode</th>
+                        <th>Nama TPS</th>
+                        <th>Kecamatan</th>
+                        <th>Sopir</th>
+                        <th>Nomor HP</th>
+                        <th>Truk</th>
+                        <th width="180">Aksi</th>
                     </tr>
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <tr><td colspan="8" class="text-center">Belum ada data TPS</td></tr>
-                <?php endif; ?>
-            </tbody>
-        </table>
-
+                </thead>
+                <tbody>
+                    <?php if (!empty($tps)): ?>
+                        <?php 
+                        $no = 1;
+                        ?>
+                        <?php foreach ($tps as $data): ?>
+                        <tr>
+                            <td class="text-center"><?= $no++ ?></td>
+                            <td>
+                                <?php if (!empty($data['kode'])): ?>
+                                    <span class="badge bg-primary cursor-pointer" onclick="cetakBarcode('<?= $data['kode'] ?>', '<?= $data['nama_tps'] ?>')" title="Klik untuk cetak barcode">
+                                        <?= $data['kode'] ?>
+                                    </span>
+                                <?php else: ?>
+                                    <span class="text-muted">-</span>
+                                <?php endif; ?>
+                            </td>
+                            <td><strong><?= $data['nama_tps'] ?></strong></td>
+                            <td><?= $data['kecamatan'] ?? '-' ?></td>
+                            <td><?= $data['nama_sopir'] ?? '<span class="text-muted">-</span>' ?></td>
+                            <td><?= $data['nomor_handphone'] ?? '-' ?></td>
+                            <td>
+                                <?php if (!empty($data['nomor_polisi'])): ?>
+                                    <span class="badge bg-dark"><?= $data['nomor_polisi'] ?></span>
+                                <?php else: ?>
+                                    <span class="text-muted">-</span>
+                                <?php endif; ?>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-sm btn-success" onclick="cetakBarcode('<?= $data['kode'] ?? '' ?>', '<?= $data['nama_tps'] ?>')" title="Cetak Barcode">
+                                    <i class="fas fa-barcode"></i>
+                                </button>
+                                <a href="<?= base_url('tps/edit/' . $data['id']) ?>" class="btn btn-sm btn-warning" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="<?= base_url('tps/hapus/' . $data['id']) ?>" class="btn btn-sm btn-danger" title="Hapus" onclick="return confirm('Yakin hapus <?= $data['nama_tps'] ?>?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr><td colspan="8" class="text-center">Belum ada data TPS</td></tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
         <!-- Pagination -->
         <?php 
         $pageCount = ceil($total / $perPage);

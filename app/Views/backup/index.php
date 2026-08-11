@@ -32,9 +32,10 @@
                 <h5 class="mb-0"><i class="fas fa-archive"></i> Daftar Backup Tersimpan</h5>
             </div>
             <div class="card-body p-0">
+                <div class="table-responsive">
                 <?php if (empty($files)): ?>
                     <p class="text-muted text-center p-3 mb-0">Belum ada backup tersimpan di server.</p>
-                <?php else: ?>
+                <?php else: ?>                
                     <table class="table table-sm mb-0">
                         <thead class="table-light">
                             <tr>
@@ -68,6 +69,7 @@
                         </tbody>
                     </table>
                 <?php endif; ?>
+                </div>
             </div>
         </div>
     </div>

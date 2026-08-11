@@ -1,5 +1,10 @@
 <?php
     $row = $row; // data timbangan + relasi (nama_tps, kode, nomor_polisi, nama_sopir)
+    // Ambil informasi user yang sedang login
+    $userLogin = session()->get('nama')
+        ?? session()->get('username')
+        ?? session()->get('email')
+        ?? 'User';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -7,43 +12,94 @@
 <meta charset="UTF-8">
 <title>Struk Timbangan - <?= esc($row['ticket']) ?></title>
 <style>
+    /* Ukuran kertas untuk printer thermal 58mm.
+       Catatan: lebar fisik kertas 58mm, tapi area cetak (printable area)
+       hanya sekitar 48mm karena ada margin mekanis di kiri/kanan printer.
+       Jika CSS memakai 58mm penuh, konten yang menyentuh tepi akan
+       KEPOTONG (bukan wrap), bukan digeser. Karena itu kita pakai 48mm. */
+    @page {
+        size: 58mm auto;
+        margin: 0;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html, body {
+        width: 48mm;
+        margin: 0 auto;
+    }
+
     body {
-        font-family: 'Courier New', monospace;
-        max-width: 380px;
-        margin: 20px auto;
+        font-family: 'Arial', 'Helvetica', sans-serif;
+        font-weight: 700;
+        padding: 0 1mm;
         color: #000;
-        font-size: 13px;
+        font-size: 10px;
+        line-height: 1.45;
+        word-wrap: break-word;
+        -webkit-font-smoothing: none;
     }
     .center { text-align: center; }
-    .divider { border-top: 1px dashed #000; margin: 8px 0; }
-    table { width: 100%; border-collapse: collapse; }
-    table td { padding: 2px 0; vertical-align: top; }
-    .label { width: 45%; }
-    .colon { width: 5%; }
-    .total-row td { font-weight: bold; font-size: 15px; }
-    .btn-area { text-align: center; margin-top: 20px; }
+    .divider { border-top: 2px dashed #000; margin: 4px 0; }
+    table {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+    }
+    table td {
+        padding: 1.5px 0;
+        vertical-align: top;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+    .label { width: 42%; }
+    .colon { width: 4%; }
+    .total-row td { font-weight: 700; font-size: 13px; }
+    h3 {
+        font-size: 11px;
+        margin: 0;
+        line-height: 1.4;
+        word-break: break-word;
+        font-weight: 700;
+    }
+    .btn-area { text-align: center; margin-top: 12px; }
     .btn-area button, .btn-area a {
         display: inline-block;
-        padding: 8px 16px;
-        margin: 4px;
+        padding: 6px 10px;
+        margin: 3px;
         text-decoration: none;
         border: 1px solid #333;
         border-radius: 4px;
         background: #f0f0f0;
         color: #000;
         cursor: pointer;
-        font-size: 14px;
+        font-size: 11px;
+        font-weight: 700;
     }
+
     @media print {
-        .btn-area { display: none; }
-        body { margin: 0; max-width: 100%; }
+        .btn-area,
+        script { display: none !important; }
+        html, body {
+            width: 48mm;
+            height: auto;
+            min-height: 0;
+            margin: 0;
+            padding: 0 1mm;
+        }
+        #struk-akhir {
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
     }
 </style>
 </head>
 <body>
 
     <div class="center">
-        <h3 style="margin:0;">Sistem Informasi Manajemen Timbangan Sampah (SIMTIS)</h3>
+        <h3>Sistem Informasi Manajemen<br>Timbangan Sampah (SIMTIS)</h3>
         <div>Struk Timbangan</div>
     </div>
     <div class="divider"></div>
@@ -134,7 +190,17 @@
     <?php endif; ?>
 
     <div class="divider"></div>
-    <div class="center" style="font-size:11px;">Terima kasih</div>
+    <table>
+        <tr>
+            <td class="label">Dicetak oleh</td>
+            <td class="colon">:</td>
+            <td><?= esc($userLogin) ?></td>
+        </tr>
+    </table>
+    <div class="divider"></div>
+    <div id="struk-akhir" class="center" style="font-size:9px; margin-top:4px;">
+        Terima kasih
+    </div>
 
     <div class="btn-area">
         <button onclick="window.print()"><i class="fas fa-print"></i> Cetak Struk</button>
