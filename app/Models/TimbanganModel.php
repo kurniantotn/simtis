@@ -19,16 +19,28 @@ class TimbanganModel extends Model
     protected $useTimestamps = true;
 
     // Get all with join
-    public function getAllWithRelations()
+    // Get all with join
+    public function getAllWithRelations($keyword = null)
     {
-        return $this->db->table('timbangans t')
+        $builder = $this->db->table('timbangans t')
             ->select('t.*, tp.nama_tps, tp.kode as kode_tps, tp.kecamatan, 
-                     s.nama_sopir, s.nomor_handphone,
-                     tr.nomor_polisi, tr.jenis as jenis_truck')
+                    s.nama_sopir, s.nomor_handphone,
+                    tr.nomor_polisi, tr.jenis as jenis_truck')
             ->join('tps tp', 'tp.id = t.id_tps', 'left')
             ->join('sopirs s', 's.id = t.id_sopir', 'left')
-            ->join('trucks tr', 'tr.id = t.id_truck', 'left')
-            ->orderBy('t.id', 'DESC')
+            ->join('trucks tr', 'tr.id = t.id_truck', 'left');
+
+        if (!empty($keyword)) {
+            $builder->groupStart()
+                ->like('t.ticket', $keyword)
+                ->orLike('tp.nama_tps', $keyword)
+                ->orLike('tp.kecamatan', $keyword)
+                ->orLike('s.nama_sopir', $keyword)
+                ->orLike('tr.nomor_polisi', $keyword)
+                ->groupEnd();
+        }
+
+        return $builder->orderBy('t.id', 'DESC')
             ->get()
             ->getResultArray();
     }

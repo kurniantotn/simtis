@@ -4,7 +4,7 @@ $title = $title ?? 'SIMTIS - Sistem Informasi Manajemen Timbangan Sampah';
 $active = $active ?? '';
 
 // daftar sub-menu yang termasuk grup Master
-$masterMenus = ['user', 'role', 'kecamatan', 'truck', 'sopir', 'tps'];
+$masterMenus = ['user', 'role', 'kecamatan', 'jenis-truk', 'truck', 'sopir', 'tps'];
 $isLaporanActive = in_array($active ?? '', ['laporan', 'laporan_volume', 'laporan_pendapatan', 'laporan_transaksi']);
 $isMasterActive = in_array($active, $masterMenus);
 ?>
@@ -255,7 +255,10 @@ $isMasterActive = in_array($active, $masterMenus);
                 </a>
                 <a href="<?= base_url('kecamatan') ?>" class="<?= $active == 'kecamatan' ? 'active' : '' ?>">
                     <i class="fas fa-map-marker-alt"></i> Data Kecamatan
-                </a>
+                </a>                
+                <a href="<?= base_url('jenis-truk') ?>" class="<?= $active == 'jenis-truk' ? 'active' : '' ?>">
+                    <i class="fas fa-truck"></i> Jenis Truk
+                </a>            
                 <a href="<?= base_url('truck') ?>" class="<?= $active == 'truck' ? 'active' : '' ?>">
                     <i class="fas fa-truck"></i> Data Truk
                 </a>
@@ -272,7 +275,7 @@ $isMasterActive = in_array($active, $masterMenus);
                 <i class="fas fa-weight-hanging"></i> Timbangan
             </a>
             <?php endif; ?>
-            <?php if (is_kaupt() || is_admin() || is_kadin()): ?>
+            <?php if (is_kaupt() || is_admin() || is_kadin() || is_kabid()): ?>
             <a href="#laporanSubmenu"
                 class="menu-toggle <?= $isLaporanActive ? 'active' : '' ?>"
                 data-bs-toggle="collapse"

@@ -12,8 +12,9 @@ class RoleAccessFilter implements FilterInterface
         'administrator' => ['*'],
         'ka_upt'        => ['dashboard', 'laporan', 'logout'],
         'kadin'         => ['dashboard', 'laporan', 'logout'],
+        'kabid'         => ['dashboard', 'laporan', 'logout'],
         'operator'      => ['dashboard', 'timbangan', 'logout'],
-        'admin'         => ['dashboard', 'master', 'logout'],
+        'admin'         => ['dashboard', 'user', 'role', 'kecamatan', 'truck', 'sopir', 'tps', 'logout'],
     ];
 
     public function before(RequestInterface $request, $arguments = null)

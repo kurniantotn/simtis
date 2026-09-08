@@ -71,6 +71,15 @@ $routes->get('/kecamatan/edit/(:num)', 'Kecamatan::edit/$1');
 $routes->post('/kecamatan/prosesEdit/(:num)', 'Kecamatan::prosesEdit/$1');
 $routes->get('/kecamatan/hapus/(:num)', 'Kecamatan::hapus/$1');
 // =====================================================
+// ROUTE JENIS TRUK
+// =====================================================
+$routes->get('jenis-truk', 'JenisTruk::index');
+$routes->get('jenis-truk/tambah', 'JenisTruk::tambah');
+$routes->post('jenis-truk/proses', 'JenisTruk::proses');
+$routes->get('jenis-truk/edit/(:num)', 'JenisTruk::edit/$1');
+$routes->post('jenis-truk/prosesEdit/(:num)', 'JenisTruk::prosesEdit/$1');
+$routes->get('jenis-truk/hapus/(:num)', 'JenisTruk::hapus/$1');
+// =====================================================
 // ROUTE TIMBANGAN
 // =====================================================
 // app/Config/Routes.php

@@ -24,15 +24,47 @@ class SopirModel extends Model
             ->getRowArray();
     }
 
-    // ========== GET ALL SOPIR WITH TRUCK ==========
-    public function getAllWithTruck()
+    // ========== GET ALL SOPIR WITH TRUCK (dengan pencarian + pagination) ==========
+    public function getAllWithTruck($keyword = null, $perPage = null, $offset = null)
     {
-        return $this->db->table('sopirs s')
+        $builder = $this->db->table('sopirs s')
             ->select('s.*, t.nomor_polisi, t.jenis, t.kapasitas')
-            ->join('trucks t', 't.id = s.id_truck', 'left')
-            ->orderBy('s.nama_sopir', 'ASC')
-            ->get()
-            ->getResultArray();
+            ->join('trucks t', 't.id = s.id_truck', 'left');
+
+        if (!empty($keyword)) {
+            $builder->groupStart()
+                ->like('s.nama_sopir', $keyword)
+                ->orLike('s.nomor_handphone', $keyword)
+                ->orLike('t.nomor_polisi', $keyword)
+                ->orLike('t.jenis', $keyword)
+                ->groupEnd();
+        }
+
+        $builder->orderBy('s.id', 'DESC');
+
+        if ($perPage !== null) {
+            $builder->limit($perPage, $offset ?? 0);
+        }
+
+        return $builder->get()->getResultArray();
+    }
+
+    // ========== COUNT SOPIR WITH TRUCK (untuk pagination saat ada pencarian) ==========
+    public function countAllWithTruck($keyword = null)
+    {
+        $builder = $this->db->table('sopirs s')
+            ->join('trucks t', 't.id = s.id_truck', 'left');
+
+        if (!empty($keyword)) {
+            $builder->groupStart()
+                ->like('s.nama_sopir', $keyword)
+                ->orLike('s.nomor_handphone', $keyword)
+                ->orLike('t.nomor_polisi', $keyword)
+                ->orLike('t.jenis', $keyword)
+                ->groupEnd();
+        }
+
+        return $builder->countAllResults();
     }
 
     // ========== GET SOPIR BY ID ==========

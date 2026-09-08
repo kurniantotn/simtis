@@ -21,6 +21,13 @@ if (!function_exists('is_kadin')) {
     }
 }
 
+if (!function_exists('is_kabid')) {
+    function is_kabid(): bool
+    {
+        return session()->get('role') === 'kabid';
+    }
+}
+
 if (!function_exists('is_op')) {
     function is_op(): bool
     {

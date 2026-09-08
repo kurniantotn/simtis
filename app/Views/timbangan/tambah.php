@@ -44,6 +44,56 @@
                 </table>
             </div>
         </div>
+        <!-- Start -->
+        <div class="card mt-3">
+    <div class="card-header bg-warning">
+        <h5 class="mb-0">
+            <i class="fas fa-weight-hanging"></i> Berat Timbangan
+        </h5>
+    </div>
+
+    <div class="card-body p-0">
+        <table class="table table-sm mb-0">
+            <tr>
+                <th>Berat (Kg) :</th>
+
+                <td>
+                    <span id="displayBerat">-</span>
+                </td>
+            </tr>
+
+            <tr>
+                <th>Status :</th>
+
+                <td>
+                    <span
+                        id="statusTimbangan"
+                        class="text-muted"
+                    >
+                        Menghubungkan...
+                    </span>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" class="text-center">
+
+                    <button
+                        type="button"
+                        id="btnAmbilBerat"
+                        class="btn btn-success btn-sm"
+                        onclick="ambilBerat()"
+                    >
+                        <i class="fas fa-download"></i>
+                        Ambil Berat
+                    </button>
+
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+         <!-- End -->
     </div>
 
     <!-- Kolom Kanan: Form -->
@@ -246,8 +296,10 @@
             document.getElementById('displayTps').textContent = found.nama_tps + ' (' + found.kode + ')';
             document.getElementById('displaySopir').textContent = found.nama_sopir || '-';
             document.getElementById('displayTruck').textContent = found.nomor_polisi ? found.nomor_polisi + ' (' + found.jenis + ')' : '-';
-            
+            // program lama menambah berat
             document.getElementById('berat1').focus();
+            //program baru
+            //document.getElementById('btnAmbilBerat').focus();
         } else {
             hasilScan.classList.add('d-none');
             hasilError.classList.remove('d-none');
@@ -278,6 +330,175 @@
         document.getElementById('harga_db').value = harga;
         document.getElementById('total_db').value = Math.floor(netto * harga);
     }
+
+    // start new Hitung Berat
+
+    // =========================================================
+// TIMBANGAN REALTIME
+// =========================================================
+
+let beratRealtime = null;
+
+
+// =========================================================
+// MEMBACA BERAT DARI PYTHON
+// =========================================================
+
+function bacaBeratTimbangan() {
+
+    fetch('http://127.0.0.1:5050/api/berat')
+
+        .then(function(response) {
+
+            if (!response.ok) {
+                throw new Error(
+                    'Python Service tidak merespons'
+                );
+            }
+
+            return response.json();
+        })
+
+        .then(function(data) {
+
+            var displayBerat =
+                document.getElementById(
+                    'displayBerat'
+                );
+
+            var statusTimbangan =
+                document.getElementById(
+                    'statusTimbangan'
+                );
+
+
+            if (
+                data.connected === true &&
+                data.berat !== null
+            ) {
+
+                beratRealtime =
+                    parseFloat(data.berat);
+
+
+                displayBerat.textContent =
+                    tampilAngka(
+                        beratRealtime
+                    ) + ' Kg';
+
+
+                statusTimbangan.textContent =
+                    '● Timbangan terhubung';
+
+                statusTimbangan.className =
+                    'small mt-2 text-success';
+
+            } else {
+
+                beratRealtime = null;
+
+                displayBerat.textContent =
+                    '---';
+
+                statusTimbangan.textContent =
+                    '● Timbangan tidak terhubung';
+
+                statusTimbangan.className =
+                    'small mt-2 text-danger';
+            }
+
+        })
+
+        .catch(function(error) {
+
+            console.error(
+                'Timbangan:',
+                error
+            );
+
+            beratRealtime = null;
+
+            document.getElementById(
+                'displayBerat'
+            ).textContent = '---';
+
+            document.getElementById(
+                'statusTimbangan'
+            ).textContent =
+                '● Service timbangan tidak aktif';
+
+            document.getElementById(
+                'statusTimbangan'
+            ).className =
+                'small mt-2 text-danger';
+
+        });
+}
+
+
+// =========================================================
+// AMBIL BERAT REALTIME → BERAT 1
+// =========================================================
+
+function ambilBerat() {
+
+    if (
+        beratRealtime === null ||
+        isNaN(beratRealtime)
+    ) {
+
+        alert(
+            'Berat timbangan belum tersedia.'
+        );
+
+        return;
+    }
+
+
+    if (beratRealtime <= 0) {
+
+        alert(
+            'Berat timbangan masih 0 Kg.'
+        );
+
+        return;
+    }
+
+
+    // Masukkan berat ke input Berat 1
+    document.getElementById(
+        'berat1'
+    ).value =
+        tampilAngka(
+            beratRealtime
+        );
+
+
+    // Hitung ulang Netto dan Total
+    hitung();
+
+
+    // Fokus ke harga
+    document.getElementById(
+        'harga'
+    ).focus();
+}
+
+
+// =========================================================
+// UPDATE BERAT REALTIME SETIAP 500 ms
+// =========================================================
+
+setInterval(
+    bacaBeratTimbangan,
+    500
+);
+
+
+// Jalankan pertama kali
+bacaBeratTimbangan();
+
+    // end hitung berat
 
     // Enter key untuk scan
     document.getElementById('barcodeInput').addEventListener('keypress', function(e) {

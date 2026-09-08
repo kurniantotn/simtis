@@ -99,8 +99,9 @@
 <body>
 
     <div class="center">
-        <h3>Sistem Informasi Manajemen<br>Timbangan Sampah (SIMTIS)</h3>
-        <div>Struk Timbangan</div>
+        <h3>UPT TPA</h3>
+        <div>Tempat Pemrosesan Akhir Sampah</div>        
+        <div>Jl. Pacitan - Solo KM 07 Dadapan</div>
     </div>
     <div class="divider"></div>
 

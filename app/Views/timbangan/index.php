@@ -8,6 +8,31 @@
     </a>
 </div>
 
+<!-- Form Pencarian -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form action="<?= base_url('timbangan') ?>" method="GET" class="row g-3">
+            <div class="col-md-8">
+                <div class="search-box">
+                    <input type="text" name="q" class="form-control"
+                           placeholder="Cari ticket, TPS, kecamatan, sopir, atau nomor polisi truck..."
+                           value="<?= esc($q ?? '') ?>">
+                </div>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-search"></i> Cari
+                </button>
+            </div>
+            <div class="col-md-2">
+                <a href="<?= base_url('timbangan') ?>" class="btn btn-secondary w-100">
+                    <i class="fas fa-redo"></i> Reset
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
 <div class="card">
     <div class="card-body">
         <div class="table-responsive">
@@ -61,9 +86,7 @@
                                     <span class="text-muted">-</span>
                                 <?php endif; ?>
                             </td>
-                            <!-- Berat 1 - Rata Kanan -->
                             <td class="text-end"><?= number_format($data['berat1'] ?? 0, 0, ',', '.') ?></td>
-                            <!-- Berat 2 - Rata Kanan -->
                             <td class="text-end">
                                 <?php if (!empty($data['berat2'])): ?>
                                     <?= number_format($data['berat2'], 0, ',', '.') ?>
@@ -71,11 +94,8 @@
                                     <span class="text-muted">-</span>
                                 <?php endif; ?>
                             </td>
-                            <!-- Netto - Rata Kanan Bold -->
                             <td class="text-end"><strong><?= number_format($data['berat_netto'] ?? 0, 0, ',', '.') ?></strong></td>
-                            <!-- Harga - Rata Kanan -->
                             <td class="text-end"><?= number_format($data['harga'] ?? 0, 0, ',', '.') ?></td>
-                            <!-- Total - Rata Kanan Bold -->
                             <td class="text-end"><strong><?= number_format($data['total'] ?? 0, 0, ',', '.') ?></strong></td>
                             <td class="text-center">
                                 <a href="<?= base_url('timbangan/struk/' . $data['id']) ?>" class="btn btn-sm btn-info" target="_blank" title="Cetak Struk">
@@ -97,8 +117,9 @@
             </table>
         </div>
 
-        <?php 
+        <?php
         $pageCount = ceil($total / $perPage);
+        $qParam = !empty($q) ? '&q=' . urlencode($q) : '';
         ?>
         <?php if ($pageCount > 1): ?>
         <div class="d-flex justify-content-between">
@@ -107,7 +128,7 @@
                 <ul class="pagination">
                     <?php for ($i = 1; $i <= $pageCount; $i++): ?>
                     <li class="page-item <?= $i == $page ? 'active' : '' ?>">
-                        <a href="<?= base_url('timbangan?page=' . $i) ?>" class="page-link"><?= $i ?></a>
+                        <a href="<?= base_url('timbangan?page=' . $i . $qParam) ?>" class="page-link"><?= $i ?></a>
                     </li>
                     <?php endfor; ?>
                 </ul>
@@ -116,4 +137,4 @@
         <?php endif; ?>
     </div>
 </div>
-<?= $this->endSection() ?>         
+<?= $this->endSection() ?>

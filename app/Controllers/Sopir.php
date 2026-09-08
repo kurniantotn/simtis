@@ -15,32 +15,27 @@ class Sopir extends BaseController
 
     public function index()
     {
-        $db = \Config\Database::connect();
         $sopirModel = new SopirModel();
-        
+
         $perPage = 10;
-        $page = (int) ($this->request->getVar('page') ?? 1);
-        $offset = ($page - 1) * $perPage;
-        
-        // Total data
-        $total = $sopirModel->countAll();
-        
-        // Query dengan JOIN
-        $sopirs = $db->table('sopirs s')
-            ->select('s.*, t.nomor_polisi, t.jenis, t.kapasitas')
-            ->join('trucks t', 't.id = s.id_truck', 'left')
-            ->orderBy('s.id', 'DESC')
-            ->limit($perPage, $offset)
-            ->get()
-            ->getResultArray();
-        
-        $data['sopirs'] = $sopirs;
-        $data['pager'] = Services::pager();
-        $data['total'] = $total;
+        $page    = (int) ($this->request->getVar('page') ?? 1);
+        $keyword = $this->request->getVar('q');
+        $offset  = ($page - 1) * $perPage;
+
+        // Total data (mengikuti filter pencarian)
+        $total = $sopirModel->countAllWithTruck($keyword);
+
+        // Query dengan JOIN + filter pencarian + pagination
+        $sopirs = $sopirModel->getAllWithTruck($keyword, $perPage, $offset);
+
+        $data['sopirs']  = $sopirs;
+        $data['pager']   = Services::pager();
+        $data['total']   = $total;
         $data['perPage'] = $perPage;
-        $data['page'] = $page;
-        $data['active'] = 'sopir'; // Untuk menu active
-        $data['title'] = 'Data Sopir - SIMTIS';
+        $data['page']    = $page;
+        $data['q']       = $keyword;
+        $data['active']  = 'sopir'; // Untuk menu active
+        $data['title']   = 'Data Sopir - SIMTIS';
 
         return view('sopir/index', $data);
     }

@@ -8,6 +8,31 @@
     </a>
 </div>
 
+<!-- Form Pencarian -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form action="<?= base_url('sopir') ?>" method="GET" class="row g-3">
+            <div class="col-md-8">
+                <div class="search-box">
+                    <input type="text" name="q" class="form-control"
+                           placeholder="Cari nama sopir, nomor HP, nomor polisi, atau jenis truck..."
+                           value="<?= esc($q ?? '') ?>">
+                </div>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-search"></i> Cari
+                </button>
+            </div>
+            <div class="col-md-2">
+                <a href="<?= base_url('sopir') ?>" class="btn btn-secondary w-100">
+                    <i class="fas fa-redo"></i> Reset
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
 <div class="card">
     <div class="card-body">
         <div class="table-responsive">
@@ -61,6 +86,7 @@
         <!-- Pagination -->
         <?php 
         $pageCount = ceil($total / $perPage);
+        $qParam = !empty($q) ? '&q=' . urlencode($q) : '';
         ?>
         <?php if ($pageCount > 1): ?>
         <div class="d-flex justify-content-between align-items-center mt-3">
@@ -72,7 +98,7 @@
                     <?php $prevUri = $page > 1 ? ($page - 1) : null; ?>
                     <?php if ($prevUri): ?>
                     <li class="page-item">
-                        <a href="<?= base_url('sopir?page=' . $prevUri) ?>" class="page-link">« Sebelumnya</a>
+                        <a href="<?= base_url('sopir?page=' . $prevUri . $qParam) ?>" class="page-link">« Sebelumnya</a>
                     </li>
                     <?php else: ?>
                     <li class="page-item disabled">
@@ -82,14 +108,14 @@
 
                     <?php for ($i = 1; $i <= $pageCount; $i++): ?>
                     <li class="page-item <?= $i == $page ? 'active' : '' ?>">
-                        <a href="<?= base_url('sopir?page=' . $i) ?>" class="page-link"><?= $i ?></a>
+                        <a href="<?= base_url('sopir?page=' . $i . $qParam) ?>" class="page-link"><?= $i ?></a>
                     </li>
                     <?php endfor; ?>
 
                     <?php $nextUri = $page < $pageCount ? ($page + 1) : null; ?>
                     <?php if ($nextUri): ?>
                     <li class="page-item">
-                        <a href="<?= base_url('sopir?page=' . $nextUri) ?>" class="page-link">Berikutnya »</a>
+                        <a href="<?= base_url('sopir?page=' . $nextUri . $qParam) ?>" class="page-link">Berikutnya »</a>
                     </li>
                     <?php else: ?>
                     <li class="page-item disabled">

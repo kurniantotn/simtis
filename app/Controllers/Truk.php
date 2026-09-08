@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\TruckModel;
+use App\Models\JenisTrukModel;
 
 class Truk extends BaseController
 {
@@ -15,19 +16,29 @@ class Truk extends BaseController
     {
         $truckModel = new TruckModel();
         $perPage = 10;
-        
-        $data['trucks'] = $truckModel->paginate($perPage);
-        $data['pager'] = $truckModel->pager;
-        $data['active'] = 'truck';
-        $data['title'] = 'Data Truck - SIMTIS';
+        $keyword = $this->request->getVar('q');
+
+        $data['trucks']  = $truckModel->scopeSearch($keyword)
+            ->orderBy('id', 'DESC')
+            ->paginate($perPage);
+        $data['pager']   = $truckModel->pager;
+        $data['q']       = $keyword;
+        $data['active']  = 'truck';
+        $data['title']   = 'Data Truck - SIMTIS';
 
         return view('truck/index', $data);
     }
 
     public function tambah()
     {
-        $data['active'] = 'truck';
-        $data['title'] = 'Tambah Truck - SIMTIS';
+        $jenisTrukModel = new JenisTrukModel();
+
+        $data = [
+            'title'      => 'Tambah Truk',
+            'active'     => 'truck',
+            'jenisTruks' => $jenisTrukModel->orderBy('nama_jenis_truk', 'ASC')->findAll(),
+        ];
+
         return view('truck/tambah', $data);
     }
 
@@ -66,13 +77,20 @@ class Truk extends BaseController
     public function edit($id)
     {
         $truckModel = new TruckModel();
-        $data['truck'] = $truckModel->find($id);
-        $data['active'] = 'truck';
-        $data['title'] = 'Edit Truck - SIMTIS';
+        $truck = $truckModel->find($id);
 
-        if (!$data['truck']) {
-            return redirect()->to('/truck')->with('error', 'Data truk tidak ditemukan!');
+        if (!$truck) {
+            return redirect()->to(base_url('truck'))->with('error', 'Data truk tidak ditemukan');
         }
+
+        $jenisTrukModel = new JenisTrukModel();
+
+        $data = [
+            'title'      => 'Edit Truk',
+            'active'     => 'truck',
+            'truck'      => $truck,
+            'jenisTruks' => $jenisTrukModel->orderBy('nama_jenis_truk', 'ASC')->findAll(),
+        ];
 
         return view('truck/edit', $data);
     }

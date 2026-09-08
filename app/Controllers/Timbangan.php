@@ -16,13 +16,14 @@ class Timbangan extends BaseController
     public function index()
     {
         $model = new TimbanganModel();
-        
+
         $perPage = 10;
-        $page = (int) ($this->request->getVar('page') ?? 1);
-        $offset = ($page - 1) * $perPage;
-        
-        $allData = $model->getAllWithRelations();
-        $total = count($allData);
+        $page    = (int) ($this->request->getVar('page') ?? 1);
+        $keyword = $this->request->getVar('q');
+        $offset  = ($page - 1) * $perPage;
+
+        $allData   = $model->getAllWithRelations($keyword);
+        $total     = count($allData);
         $timbangan = array_slice($allData, $offset, $perPage);
 
         $data = [
@@ -30,6 +31,7 @@ class Timbangan extends BaseController
             'total'     => $total,
             'perPage'   => $perPage,
             'page'      => $page,
+            'q'         => $keyword,
             'active'    => 'timbangan',
             'title'     => 'Data Timbangan - SIMTIS',
         ];

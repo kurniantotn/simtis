@@ -8,6 +8,31 @@
     </a>
 </div>
 
+<!-- Form Pencarian -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form action="<?= base_url('truck') ?>" method="GET" class="row g-3">
+            <div class="col-md-8">
+                <div class="search-box">
+                    <input type="text" name="q" class="form-control"
+                           placeholder="Cari nomor polisi atau jenis truk..."
+                           value="<?= esc($q ?? '') ?>">
+                </div>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-search"></i> Cari
+                </button>
+            </div>
+            <div class="col-md-2">
+                <a href="<?= base_url('truck') ?>" class="btn btn-secondary w-100">
+                    <i class="fas fa-redo"></i> Reset
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
 <div class="card">
     <div class="card-body">
         <div class="table-responsive">
@@ -56,7 +81,8 @@
         <?php 
         $total = $pager->getTotal() ?? 0;
         $perPage = 10;
-        $pageCount = ($perPage > 0 && $total > 0) ? ceil($total / $perPage) : 0;                    
+        $pageCount = ($perPage > 0 && $total > 0) ? ceil($total / $perPage) : 0;
+        $qParam = !empty($q) ? '&q=' . urlencode($q) : '';
         ?>
         <?php if ($pageCount > 1): ?>
         <div class="d-flex justify-content-between align-items-center mt-3">
@@ -68,7 +94,7 @@
                     <?php $prevUri = $page > 1 ? ($page - 1) : null; ?>
                     <?php if ($prevUri): ?>
                     <li class="page-item">
-                        <a href="<?= base_url('truck?page=' . $prevUri) ?>" class="page-link">« Sebelumnya</a>
+                        <a href="<?= base_url('truck?page=' . $prevUri . $qParam) ?>" class="page-link">« Sebelumnya</a>
                     </li>
                     <?php else: ?>
                     <li class="page-item disabled">
@@ -78,14 +104,14 @@
 
                     <?php for ($i = 1; $i <= $pageCount; $i++): ?>
                     <li class="page-item <?= $i == $page ? 'active' : '' ?>">
-                        <a href="<?= base_url('truck?page=' . $i) ?>" class="page-link"><?= $i ?></a>
+                        <a href="<?= base_url('truck?page=' . $i . $qParam) ?>" class="page-link"><?= $i ?></a>
                     </li>
                     <?php endfor; ?>
 
                     <?php $nextUri = $page < $pageCount ? ($page + 1) : null; ?>
                     <?php if ($nextUri): ?>
                     <li class="page-item">
-                        <a href="<?= base_url('truck?page=' . $nextUri) ?>" class="page-link">Berikutnya »</a>
+                        <a href="<?= base_url('truck?page=' . $nextUri . $qParam) ?>" class="page-link">Berikutnya »</a>
                     </li>
                     <?php else: ?>
                     <li class="page-item disabled">
@@ -98,4 +124,4 @@
         <?php endif; ?>
     </div>
 </div>
-<?= $this->endSection() ?>         
+<?= $this->endSection() ?>

@@ -24,12 +24,23 @@
             <div class="mb-3">
                 <label class="form-label">Jenis Truk <span class="text-danger">*</span></label>
                 <select name="jenis" class="form-select">
-                    <option value="Truk Bak Terbuka" <?= old('jenis', $truck['jenis']) == 'Truk Bak Terbuka' ? 'selected' : '' ?>>Truk Bak Terbuka</option>
-                    <option value="Truk Box" <?= old('jenis', $truck['jenis']) == 'Truk Box' ? 'selected' : '' ?>>Truk Box</option>
-                    <option value="Truk Tangki" <?= old('jenis', $truck['jenis']) == 'Truk Tangki' ? 'selected' : '' ?>>Truk Tangki</option>
-                    <option value="Truk Dump" <?= old('jenis', $truck['jenis']) == 'Truk Dump' ? 'selected' : '' ?>>Truk Dump</option>
-                    <option value="Truk Wingbox" <?= old('jenis', $truck['jenis']) == 'Truk Wingbox' ? 'selected' : '' ?>>Truk Wingbox</option>
+                    <option value="">-- Pilih Jenis Truk --</option>
+                    <?php if (!empty($jenisTruks)): ?>
+                        <?php foreach ($jenisTruks as $jenisTruk): ?>
+                            <option value="<?= $jenisTruk['nama_jenis_truk'] ?>" <?= old('jenis', $truck['jenis']) == $jenisTruk['nama_jenis_truk'] ? 'selected' : '' ?>>
+                                <?= $jenisTruk['nama_jenis_truk'] ?>
+                            </option>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <option value="" disabled>-- Belum ada data jenis truk --</option>
+                    <?php endif; ?>
                 </select>
+                <?php if (empty($jenisTruks)): ?>
+                    <small class="text-danger">
+                        Data jenis truk masih kosong. Tambahkan dulu di menu
+                        <a href="<?= base_url('jenis-truk/tambah') ?>">Master &raquo; Jenis Truk</a>.
+                    </small>
+                <?php endif; ?>
             </div>
 
             <div class="mb-3">
@@ -48,4 +59,4 @@
         </form>
     </div>
 </div>
-<?= $this->endSection() ?>        
+<?= $this->endSection() ?>
