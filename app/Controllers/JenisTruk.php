@@ -17,15 +17,22 @@ class JenisTruk extends BaseController
     public function index()
     {
         $perPage = 10;
+        $q = $this->request->getGet('q');
+
+        $builder = $this->jenisTrukModel->orderBy('id_jenis_truk', 'DESC');
+
+        if (!empty($q)) {
+            $builder = $builder->like('nama_jenis_truk', $q);
+        }
 
         $data = [
             'title'      => 'Data Jenis Truk - SIMTIS',
-            'jenisTruks' => $this->jenisTrukModel
-                                ->orderBy('id_jenis_truk', 'DESC')
-                                ->paginate($perPage),
+            'jenisTruks' => $builder->paginate($perPage),
             'pager'      => $this->jenisTrukModel->pager,
             'active'     => 'jenis-truk',
-        ];        
+            'perPage'    => $perPage,
+            'q'          => $q,
+        ];
 
         return view('jenis_truk/index', $data);
     }
@@ -34,7 +41,8 @@ class JenisTruk extends BaseController
     public function tambah()
     {
         $data = [
-            'title' => 'Tambah Jenis Truk',
+            'title'  => 'Tambah Jenis Truk',
+            'active' => 'jenis-truk',
         ];
 
         return view('jenis_truk/tambah', $data);
@@ -69,6 +77,7 @@ class JenisTruk extends BaseController
 
         $data = [
             'title'     => 'Edit Jenis Truk',
+            'active'    => 'jenis-truk',
             'jenisTruk' => $jenisTruk,
         ];
 

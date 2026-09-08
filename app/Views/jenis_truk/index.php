@@ -8,17 +8,35 @@
     </a>
 </div>
 
-<?php if (session()->getFlashdata('success')): ?>
-    <div class="alert alert-success"><?= session()->getFlashdata('success') ?></div>
-<?php endif; ?>
-<?php if (session()->getFlashdata('error')): ?>
-    <div class="alert alert-danger"><?= session()->getFlashdata('error') ?></div>
-<?php endif; ?>
+<!-- Form Pencarian -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form action="<?= base_url('jenis-truk') ?>" method="GET" class="row g-3">
+            <div class="col-md-8">
+                <div class="search-box">
+                    <input type="text" name="q" class="form-control"
+                           placeholder="Cari nama jenis truk..."
+                           value="<?= esc($q ?? '') ?>">
+                </div>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-search"></i> Cari
+                </button>
+            </div>
+            <div class="col-md-2">
+                <a href="<?= base_url('jenis-truk') ?>" class="btn btn-secondary w-100">
+                    <i class="fas fa-redo"></i> Reset
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
 
 <?php
 // Hitung nomor menggunakan pager (didefinisikan di luar kondisi
 // supaya tetap ada walau data masih kosong)
-$perPage = 10;
+$perPage = $perPage ?? 10;
 $page = $pager->getCurrentPage() ?? 1;
 $no = ($page - 1) * $perPage + 1;
 ?>
@@ -54,7 +72,9 @@ $no = ($page - 1) * $perPage + 1;
                         <?php endforeach; ?>
                     <?php else: ?>
                         <tr>
-                            <td colspan="4" class="text-center text-muted">Belum ada data jenis truk</td>
+                            <td colspan="4" class="text-center text-muted">
+                                <?= !empty($q) ? 'Data jenis truk tidak ditemukan' : 'Belum ada data jenis truk' ?>
+                            </td>
                         </tr>
                     <?php endif; ?>
                 </tbody>
@@ -65,6 +85,7 @@ $no = ($page - 1) * $perPage + 1;
         <?php
         $total = $pager->getTotal() ?? 0;
         $pageCount = $perPage > 0 ? ceil($total / $perPage) : 1;
+        $qParam = !empty($q) ? '&q=' . urlencode($q) : '';
         ?>
         <?php if ($pageCount > 1): ?>
         <div class="d-flex justify-content-between align-items-center mt-3">
@@ -78,7 +99,7 @@ $no = ($page - 1) * $perPage + 1;
                     ?>
                     <?php if ($prevUri): ?>
                     <li class="page-item">
-                        <a href="<?= base_url('jenis-truk?page=' . $prevUri) ?>" class="page-link">« Sebelumnya</a>
+                        <a href="<?= base_url('jenis-truk?page=' . $prevUri . $qParam) ?>" class="page-link">« Sebelumnya</a>
                     </li>
                     <?php else: ?>
                     <li class="page-item disabled">
@@ -88,7 +109,7 @@ $no = ($page - 1) * $perPage + 1;
 
                     <?php for ($i = 1; $i <= $pageCount; $i++): ?>
                     <li class="page-item <?= $i == $page ? 'active' : '' ?>">
-                        <a href="<?= base_url('jenis-truk?page=' . $i) ?>" class="page-link"><?= $i ?></a>
+                        <a href="<?= base_url('jenis-truk?page=' . $i . $qParam) ?>" class="page-link"><?= $i ?></a>
                     </li>
                     <?php endfor; ?>
 
@@ -97,7 +118,7 @@ $no = ($page - 1) * $perPage + 1;
                     ?>
                     <?php if ($nextUri): ?>
                     <li class="page-item">
-                        <a href="<?= base_url('jenis-truk?page=' . $nextUri) ?>" class="page-link">Berikutnya »</a>
+                        <a href="<?= base_url('jenis-truk?page=' . $nextUri . $qParam) ?>" class="page-link">Berikutnya »</a>
                     </li>
                     <?php else: ?>
                     <li class="page-item disabled">
